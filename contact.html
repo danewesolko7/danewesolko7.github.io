@@ -30,11 +30,12 @@ topics: ["Something hard", "A role", "Talk shop", "Trading", "AI"]
       <li><a class="link" href="{{ site.medium }}">Medium</a></li>
     </ul>
   </div>
-  <form class="form contact__form" action="https://formsubmit.co/{{ site.email }}" method="POST">
-    <input type="hidden" name="_subject" value="New message from the contact page">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="{{ '/thanks/' | absolute_url }}">
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+  <form class="form contact__form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="{{ site.web3forms_key }}">
+    <input type="hidden" name="subject" value="New message from the contact page">
+    <input type="hidden" name="from_name" value="DW Website">
+    <input type="hidden" name="redirect" value="{{ '/thanks/' | absolute_url }}">
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <label class="field field--half"><span>Name <span class="field__hint">(required)</span></span><input type="text" name="name" autocomplete="name" required></label>
     <label class="field field--half"><span>Email <span class="field__hint">(required)</span></span><input type="email" name="email" autocomplete="email" required></label>
     <fieldset class="choices">
@@ -47,6 +48,7 @@ topics: ["Something hard", "A role", "Talk shop", "Trading", "AI"]
     </fieldset>
     <label class="field"><span>Message <span class="field__hint">(required)</span></span><textarea name="message" rows="5" required></textarea></label>
     <button type="submit" class="btn btn--primary btn--block btn--arrow">Send message</button>
-    <p class="form__note">Sent through FormSubmit to my inbox, and used only to reply. See the <a class="link" href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</p>
+    <p class="form__status" role="status" data-form-status hidden>This is taking longer than it should. Please email me at <a class="link" href="mailto:{{ site.email }}">{{ site.email }}</a> instead. Your message is still in the form if you want to copy it.</p>
+    <p class="form__note">Sent through Web3Forms to my inbox, and used only to reply. See the <a class="link" href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</p>
   </form>
 </section>

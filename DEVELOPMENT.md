@@ -78,7 +78,7 @@ The JPGs aren't published (`exclude:` in `_config.yml`); they're the masters for
 
 ## Forms
 
-The contact form posts to FormSubmit (`https://formsubmit.co/<email>`) and returns visitors to `/thanks/` via the hidden `_next` field. Copy its hidden fields for any new form. The first submission to a new address triggers a confirmation email that has to be clicked before messages arrive.
+The contact form posts to Web3Forms (`https://api.web3forms.com/submit`) with the access key from `web3forms_key` in `_config.yml`, and returns visitors to `/thanks/` via the hidden `redirect` field (the free plan only redirects within the same domain, so it must point at the github.io site). The hidden `botcheck` checkbox is a honeypot for spam bots. Copy its hidden fields for any new form. If the service doesn't answer within 15 seconds, `site.js` shows the `[data-form-status]` note with the email address. We moved off FormSubmit in November 2026 because it stopped answering submissions.
 
 ## SEO and GEO
 
