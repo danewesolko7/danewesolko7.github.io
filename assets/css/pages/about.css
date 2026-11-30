@@ -15,6 +15,12 @@
   .section > .section__body--entries{grid-column:2 / 13;}
 }
 .cv__head .btn{align-self:stretch;}
+
+/* credentials: intro sits under the headline, not beside it */
+@media (min-width:1024px){
+  #credentials > .section__head{grid-column:2 / 13;}
+  #credentials > .section__intro{grid-column:2 / 10;margin-top:-32px;}
+}
 @media (min-width:1024px){.cv__head .btn{align-self:auto;}}
 
 /* mentorship and education */
