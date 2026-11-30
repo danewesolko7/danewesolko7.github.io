@@ -31,13 +31,28 @@ skills:
 </section>
 
 <section class="section wrap" id="credentials" aria-labelledby="credentials-h">
-  {% include section-head.html label="Credentials" title="I never stopped being a student." intro="From graphic design to UX, design systems, analytics and finance, I keep learning whatever the next problem needs." id="credentials-h" %}
-  <ul class="section__body list list--2">
-    <li><strong>15 certificates, Corporate Finance Institute.</strong> Capital markets, trading, derivatives and portfolio management. <a class="link" href="{{ site.cfi }}">Verify on CFI</a></li>
-    <li><strong>User Experience Design,</strong> CareerFoundry, 2016.</li>
-    <li><strong>10 courses, LinkedIn Learning and Lynda.com, 2017–2018.</strong> UX research, research for agile teams, design systems in Sketch and CSS, Axure RP, UX freelancing and consulting, web analytics, Google Analytics and semantic HTML5.</li>
-    <li><strong>AS in Graphic Design,</strong> Art Institute of Fort Lauderdale.</li>
-  </ul>
+  <div class="section__head">
+    <h2 class="h2" id="credentials-h"><span class="section__num label" aria-hidden="true"></span>I never stopped being a student.</h2>
+  </div>
+  <p class="section__intro">From graphic design to UX, design systems, analytics and finance, I keep learning whatever the next problem needs.</p>
+
+  <h3 class="label section__sub">Credentials</h3>
+  <div class="section__body">
+    <ul class="points points--2">
+      <li class="point">
+        <h3 class="point__title">15 certificates, Corporate Finance Institute</h3>
+        <p class="point__text">Capital markets, trading, derivatives and portfolio management. <a class="link" href="{{ site.cfi }}">Verify on CFI</a></p>
+      </li>
+      <li class="point">
+        <h3 class="point__title">User Experience Design</h3>
+        <p class="point__text">CareerFoundry, 2016.</p>
+      </li>
+      <li class="point">
+        <h3 class="point__title">10 courses, LinkedIn Learning and Lynda.com</h3>
+        <p class="point__text">2017–2018. UX research, research for agile teams, design systems in Sketch and CSS, Axure RP, UX freelancing and consulting, web analytics, Google Analytics and semantic HTML5.</p>
+      </li>
+    </ul>
+  </div>
 </section>
 
 <div class="band band-ink">
@@ -98,7 +113,7 @@ skills:
     <li class="entry">
       <h4 class="entry__title">{{ job.company }}</h4>
       {%- if y1 %}
-      <span class="entry__meta">{{ y1 }}{% if y2 == "present" %} – now{% elsif y2 != y1 %} – {{ y2 }}{% endif %}</span>
+      <span class="entry__meta">{{ y1 }}{% if y2 == "present" %} – Now{% elsif y2 != y1 %} – {{ y2 }}{% endif %}</span>
       {%- endif %}
       <p class="label entry__sub">{{ job.role }}</p>
       <div class="entry__body"><p class="entry__text">{{ job.summary }}</p></div>

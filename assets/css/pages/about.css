@@ -20,6 +20,10 @@
 @media (min-width:1024px){
   #credentials > .section__head{grid-column:2 / 13;}
   #credentials > .section__intro{grid-column:2 / 10;margin-top:-32px;}
+  /* "Credentials" label and items line up with the CV skills row */
+  #credentials > .section__sub{grid-column:2 / 5;}
+  #credentials > .section__body{grid-column:5 / 13;}
+  #credentials .section__num{top:16px;}
 }
 @media (min-width:1024px){.cv__head .btn{align-self:auto;}}
 
