@@ -1,31 +1,34 @@
 ---
 layout: default
-title: Contact Dane Wesolko — Start a Design Project
-description: Get in touch with Dane Wesolko about product design, graphic design or book cover design. Send a message, email, or connect on LinkedIn.
+title: Contact Dane-Michael Wesolko
+description: "Working on something hard and want it simpler? Or just want to talk shop, trading or AI? Send a message, email, or find Dane-Michael Wesolko on LinkedIn, Substack and Medium."
 image: /assets/img/og/contact.png
-image_alt: "Contact Dane Wesolko — let's talk"
+image_alt: "Contact Dane-Michael Wesolko — let's talk"
 schema_type: ContactPage
 crumb: Contact
 styles: [contact]
 ground: white
 field: yellow
+footer_heading: "Talk soon."
 hero:
-  title: "Contact"
+  title: "Let's talk."
   variant: label
-  tag: "Product, graphic, and book cover design"
-  statement: "Tell me what you're working on. I reply within two business days."
-topics: ["Product design", "Graphic design", "Book cover design", "A role", "A question"]
+  tag: "Contact"
+  statement: "If you're working on something hard and want it simpler, I'd like to hear about it. Or just reach out to talk shop, trading or AI."
+topics: ["Something hard", "A role", "Talk shop", "Trading", "AI"]
 ---
 
 <section class="contact" id="message" aria-labelledby="message-h">
   <div class="contact__intro band-ink">
     <p class="label"><span class="section__num" aria-hidden="true"></span>Send a message</p>
-    <h2 class="h2" id="message-h">What do you need?</h2>
-    <p class="lead muted">A project, a role, or a question. A few sentences is plenty.</p>
-    <div class="contact__links">
-      <p>Prefer email? <a class="link contact__email" href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-      <p><a class="link" href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></p>
-    </div>
+    <h2 class="h2" id="message-h">What are you working on?</h2>
+    <p class="lead muted">A few sentences is plenty.</p>
+    <ul class="contact__links">
+      <li><a class="link contact__email" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      <li><a class="link" href="{{ site.linkedin }}">LinkedIn</a></li>
+      <li><a class="link" href="{{ site.substack }}">Substack</a></li>
+      <li><a class="link" href="{{ site.medium }}">Medium</a></li>
+    </ul>
   </div>
   <form class="form contact__form" action="https://formsubmit.co/{{ site.email }}" method="POST">
     <input type="hidden" name="_subject" value="New message from the contact page">
@@ -44,23 +47,6 @@ topics: ["Product design", "Graphic design", "Book cover design", "A role", "A q
     </fieldset>
     <label class="field"><span>Message <span class="field__hint">(required)</span></span><textarea name="message" rows="5" required></textarea></label>
     <button type="submit" class="btn btn--primary btn--block btn--arrow">Send message</button>
+    <p class="form__note">Sent through FormSubmit to my inbox, and used only to reply. See the <a class="link" href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</p>
   </form>
 </section>
-
-<div class="band ground-paper">
-  <section class="section wrap" id="services" aria-labelledby="services-h">
-    {% include section-head.html label="Starting a project?" title="Pick the service." intro="Each service has its own page with process, pricing or engagement types, and a form that asks the right questions." id="services-h" %}
-    <div class="section__body section__body--full tiles">
-      {%- for s in site.data.services %}
-      <a class="tile on-{{ s.color }}" href="{{ s.href | relative_url }}">
-        <span class="label">0{{ forloop.index }}</span>
-        <span class="tile__text">
-          <span class="tile__title">{{ s.title }}</span>
-          <span>{{ s.short }}</span>
-          <span class="label tile__cta">{{ s.cta }}</span>
-        </span>
-      </a>
-      {%- endfor %}
-    </div>
-  </section>
-</div>

@@ -1,0 +1,30 @@
+---
+layout: default
+title: AI Experiments — Dane-Michael Wesolko
+description: "I test AI on real problems, not demos, to find out how much of the work it can do and where a person still has to make the call."
+image: /assets/img/og/ai-experiments.png
+image_alt: "AI experiments by Dane-Michael Wesolko — taking AI apart to see what it can really carry"
+schema_type: CollectionPage
+crumb: AI experiments
+styles: [work]
+ground: white
+accent: blue
+hero:
+  kicker: "AI experiments"
+  title: "Taking AI apart to see what it can <em>really carry.</em>"
+  lead: "I test AI on real problems, not demos, to find out how much of the work it can do and where a person still has to make the call."
+---
+
+<section class="section wrap" id="experiments" aria-labelledby="experiments-h">
+  {% include section-head.html label="Experiments" id="experiments-h" %}
+  <div class="section__body section__body--full stack stack--lg">
+    {%- for item in site.data.experiments %}
+    {% include case.html item=item link="Read the article" %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section section--aside wrap" id="desk" aria-labelledby="desk-h">
+  {% include section-head.html label="Also on my desk" id="desk-h" %}
+  <p class="section__body pull">Trading Nasdaq futures. Complex on the surface, simple at its core, and an honest test of discipline every day.</p>
+</section>

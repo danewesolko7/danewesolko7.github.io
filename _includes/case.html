@@ -1,0 +1,25 @@
+{%- comment -%}
+  Featured project or experiment: screenshot beside its story, told in three steps.
+    item   { title, company or tagline, status, image, image_alt, image_width, curious, dug_in, simpler, url }
+    link   link text (default "Read the case study")
+    level  heading level for the title (default 3)
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign hl = include.level | default: 3 -%}
+<article class="case">
+  {% include shot.html file=item.image alt=item.image_alt width=item.image_width placeholder=item.title sizes="(min-width: 1024px) 690px, 100vw" class="case__shot" %}
+  <div class="case__text">
+    <div class="case__head">
+      <p class="label case__kicker">{{ item.company | default: item.tagline }}{% if item.status %} <span class="tag">{{ item.status }}</span>{% endif %}</p>
+      <h{{ hl }} class="case__title">{{ item.title }}</h{{ hl }}>
+    </div>
+    <dl class="steps">
+      <div class="steps__item"><dt class="label">Curious</dt><dd>{{ item.curious }}</dd></div>
+      <div class="steps__item"><dt class="label">Dug in</dt><dd>{{ item.dug_in }}</dd></div>
+      <div class="steps__item"><dt class="label">Made it simpler</dt><dd>{{ item.simpler }}</dd></div>
+    </dl>
+    {%- if item.url %}
+    <a class="btn btn--light btn--arrow case__link" href="{{ item.url }}">{{ include.link | default: "Read the case study" }}<span class="visually-hidden">: {{ item.title }}</span></a>
+    {%- endif %}
+  </div>
+</article>

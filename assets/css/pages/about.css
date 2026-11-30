@@ -27,7 +27,7 @@
 }
 .cv__item-title{font-size:var(--fs-h3);font-weight:700;}
 
-/* experience chart: one 28px row per job on a 2008–2026 track.
+/* experience chart: one 28px row per job on a 2008–2028 track.
    Each bar sets --from and --to in years since 2008. Desktop only;
    the experience list below carries the same dates. */
 .timeline{display:none;}
@@ -48,16 +48,16 @@
     font-weight:700;
     color:var(--soft);
   }
-  /* 9 two-year ticks across 18 years */
-  .timeline__ticks{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));}
+  /* 10 two-year ticks across 20 years */
+  .timeline__ticks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));}
   .timeline__name{font-size:var(--fs-label);font-weight:700;}
   .timeline__track{position:relative;height:100%;}
   .timeline__bar{
     position:absolute;
     top:9px;
     bottom:9px;
-    left:calc(var(--from) / 18 * 100%);
-    width:max(calc((var(--to) - var(--from)) / 18 * 100%), 4px);
+    left:calc(var(--from) / 20 * 100%);
+    width:max(calc((var(--to) - var(--from)) / 20 * 100%), 4px);
     background:var(--bar);
   }
   .timeline__bar--print{--bar:var(--c-red);}

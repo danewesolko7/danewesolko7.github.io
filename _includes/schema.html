@@ -3,7 +3,6 @@
     WebSite + Person   every page (the Person is the site's main entity)
     WebPage            every page; type from page.schema_type (e.g. ProfilePage)
     BreadcrumbList     every page except home
-    page.schema        optional extra include from _includes/schema/<name>.html
 {%- endcomment -%}
 {%- assign home_url = '/' | absolute_url -%}
 {%- assign page_url = page.url | replace: 'index.html', '' | absolute_url -%}
@@ -63,9 +62,6 @@
       ]
     }
     {%- endunless %}
-    {%- if page.schema %},
-    {% include schema/{{ page.schema }}.html page_url=page_url home_url=home_url %}
-    {%- endif %}
   ]
 }
 </script>

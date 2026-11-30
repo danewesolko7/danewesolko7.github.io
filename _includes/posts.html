@@ -1,0 +1,17 @@
+{%- comment -%}
+  Dated list of articles from _data/writing.yml.
+    items  the list to show (e.g. site.data.writing, or the first few)
+    limit  optional number to show
+{%- endcomment -%}
+<ol class="section__body section__body--full posts">
+  {%- for post in include.items limit: include.limit %}
+  <li class="post">
+    <a class="post__link" href="{{ post.url }}">
+      <span class="label post__meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time> · {{ post.source }}</span>
+      <span class="post__title">{{ post.title }}</span>
+      <span class="post__summary">{{ post.summary }}</span>
+      <span class="post__arrow" aria-hidden="true">↗</span>
+    </a>
+  </li>
+  {%- endfor %}
+</ol>

@@ -1,0 +1,57 @@
+---
+layout: default
+title: Accessibility — Dane-Michael Wesolko
+description: "Accessibility statement for danewesolko7.github.io: built to WCAG 2.2 AA throughout and AAA where possible, how it was checked, known limits, and how to report a problem."
+crumb: Accessibility
+ground: white
+updated: 2026-11-30
+hero:
+  kicker: "Accessibility"
+  title: "Accessibility."
+  lead: "Everyone should be able to read and use this site. It's built to WCAG 2.2 level AA throughout, and to level AAA where possible."
+---
+
+{% include legal-updated.html %}
+
+<section class="section section--aside wrap" id="what" aria-labelledby="what-h">
+  {% include section-head.html label="What that means here" id="what-h" %}
+  <div class="section__body prose">
+    <ul>
+      <li>Text contrast of at least 7:1, or 4.5:1 for large text (AAA).</li>
+      <li>A visible focus outline on every link, button and field, in a color that stands out against each background.</li>
+      <li>Built from standard links, buttons and form fields, so it can be used with a keyboard. A skip link jumps straight to the content.</li>
+      <li>Links and buttons are at least 44 by 44 pixels (AAA).</li>
+      <li>Pages work at 320 pixels wide and zoomed to 400%, without scrolling sideways.</li>
+      <li>Lines of text are shorter than 80 characters (AAA).</li>
+      <li>Every image has a text description, and every form field has a label.</li>
+      <li>Pages use real headings in order, and declare their language.</li>
+      <li>Smooth scrolling turns off if your system asks for reduced motion.</li>
+      <li>The cookie banner doesn't block the page or cover what you're focused on, and it can be answered with a keyboard.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--aside wrap" id="how" aria-labelledby="how-h">
+  {% include section-head.html label="How it was checked" id="how-h" %}
+  <div class="section__body prose">
+    <p>In November 2026 I measured every page at five screen widths, from 1280 down to 320 pixels: text contrast, target sizes, sideways scrolling, line length, headings, labels and image descriptions. Every page passed. Testing with keyboards and screen readers is next.</p>
+  </div>
+</section>
+
+<section class="section section--aside wrap" id="limits" aria-labelledby="limits-h">
+  {% include section-head.html label="Known limits" id="limits-h" %}
+  <div class="section__body prose">
+    <ul>
+      <li>Case studies and articles open on Substack, LinkedIn and Medium, which I don't control.</li>
+      <li>Product screenshots are pictures of interfaces. Their text descriptions cover what's on screen, but not every detail.</li>
+      <li>The CV is a PDF and may not work well with every screen reader. Email me and I'll send the same content in another format.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--aside wrap" id="report" aria-labelledby="report-h">
+  {% include section-head.html label="Report a problem" id="report-h" %}
+  <div class="section__body prose">
+    <p>If something on this site is hard to use, tell me at <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Say which page and what happened, and I'll fix it.</p>
+  </div>
+</section>

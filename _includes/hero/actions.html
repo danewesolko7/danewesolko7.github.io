@@ -1,4 +1,9 @@
+{%- comment -%}
+  Hero buttons from `hero.actions` in front matter: [{ label, href, style }].
+  style: primary (default) | outline
+{%- endcomment -%}
 <div class="actions hero__actions">
-  <a class="btn btn--primary" href="#start">Start a project</a>
-  <a class="btn btn--outline" href="#work">See the work</a>
+  {%- for a in page.hero.actions %}
+  <a class="btn btn--{{ a.style | default: 'primary' }}" href="{{ a.href | relative_url }}">{{ a.label }}</a>
+  {%- endfor %}
 </div>
