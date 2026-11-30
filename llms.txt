@@ -5,38 +5,41 @@ sitemap: false
 ---
 # {{ site.person.name }}
 
-> {{ site.person.name }} is a {{ site.person.job_title | downcase }}: eight years in print (2008 to 2016) and ten in software (2016 to now). Product work: first-of-their-kind software for regulated, high-stakes industries: energy, pharma, cybersecurity, payments and enterprise SaaS. Print work: art director at Counselor Magazine (ASHPE Bronze for best cover illustration) and the in-house book cover designer at Health Communications, Inc. (publisher of Chicken Soup for the Soul). Services offered: product design, graphic design (editorial, identity, print advertising) and book cover design for independent authors and small presses.
+> {{ site.person.name }} is a designer, builder and trader: {{ site.person.job_title }} with fifteen years inside regulated, technical products (nuclear operations, federal systems, health data, clinical supply, payments and retail). He gets curious, digs in until he understands how something really works, then makes it simpler for the people who use it. He tests AI on real problems, not demos, and trades Nasdaq futures. Before software he was a graphic designer and magazine art director (ASHPE Bronze Award for best cover illustration) and an in-house book cover designer at Health Communications, Inc.
 
 Contact: {{ site.person.email }}
 {% for link in site.person.same_as %}Profile: {{ link }}
 {% endfor %}
 ## Pages
 
-- [Home]({{ '/' | absolute_url }}): overview of the three kinds of work (product design, graphic design, book covers) and why one designer for all three.
-- [About]({{ '/about/' | absolute_url }}): bio, interests outside work, and a full CV with core competencies, an experience timeline, mentorship and education.
-- [Book Cover Design]({{ '/book-cover-design.html' | absolute_url }}): cover design services, portfolio of published covers, packages and pricing, process, FAQ and quote form.
-- [Product Design]({{ '/product-design/' | absolute_url }}): product design services, selected work, a Tuner case study, engagement types, process, FAQ and project form.
-- [Graphic Design]({{ '/graphic-design/' | absolute_url }}): graphic design services: magazine layout and cover illustration, identity, print advertising and collateral, a lost-mailer case study, process, FAQ and project form.
-- [Contact]({{ '/contact/' | absolute_url }}): contact form, email and LinkedIn, with links to each service page.
+- [Home]({{ '/' | absolute_url }}): introduction, with previews of the work, AI experiments and writing.
+- [Work]({{ '/work/' | absolute_url }}): three featured projects told as curious / dug in / made it simpler, eight more projects and case study links.
+- [AI experiments]({{ '/ai-experiments/' | absolute_url }}): NasDash, a trading desk for everyday traders, and the studio kit, an agent-run design studio.
+- [Writing]({{ '/writing/' | absolute_url }}): recent articles, plus Substack, Medium and LinkedIn archives.
+- [About]({{ '/about/' | absolute_url }}): story, credentials, who he works best with, and a full CV.
+- [Contact]({{ '/contact/' | absolute_url }}): contact form, email, LinkedIn, Substack and Medium.
+- [Print]({{ '/graphic-design/' | absolute_url }}) and [Book covers]({{ '/book-cover-design.html' | absolute_url }}): earlier print, editorial and cover work.
+- [Privacy]({{ '/privacy/' | absolute_url }}), [Terms]({{ '/terms/' | absolute_url }}) and [Accessibility]({{ '/accessibility/' | absolute_url }}): what the site collects (Google Analytics, only after cookie consent; the contact form), terms of use, and the accessibility statement.
 
-## Selected product work
+## Work
 
-{% for item in site.data.work %}- {{ item.title }} ({{ item.company }}): {{ item.summary }}
+{% for item in site.data.work %}- {{ item.title }} ({{ item.company }}): {{ item.summary }}{% if item.url %} Case study: {{ item.url }}{% endif %}
+{% endfor %}
+## AI experiments
+
+{% for item in site.data.experiments %}- {{ item.title }}, {{ item.tagline | downcase }}{% if item.status %} (status: {{ item.status | downcase }}){% endif %}: {{ item.summary }} {{ item.url }}
+{% endfor %}
+## Writing
+
+{% for post in site.data.writing %}- [{{ post.title }}]({{ post.url }}) ({{ post.date | date: '%b %-d, %Y' }}): {{ post.summary }}
 {% endfor %}
 ## Experience
 
-{% for job in site.data.experience %}- {{ job.company }}, {{ job.role }} ({{ job.years }})
-{% endfor %}- Earlier: Art Director / Senior Graphic Designer at Counselor Magazine, The WSR Group and agencies.
-
-## Case studies
-
-{% for item in site.data.case_studies %}- [{{ item.title }}]({{ item.url }})
+{% for job in site.data.cv %}{% assign y1 = job.start | split: '/' | last %}{% assign y2 = job.end | split: '/' | last %}- {{ job.company }}, {{ job.role }}{% if y1 %} ({{ y1 }}{% if y2 == "present" %} to now{% elsif y2 != y1 %} to {{ y2 }}{% endif %}){% endif %}
 {% endfor %}
-## Book cover design packages
+## Credentials
 
-{% for plan in site.data.packages %}- {{ plan.name }}: {% if plan.price_from %}from {% endif %}{{ plan.price }} USD. {{ plan.features | join: '; ' }}.
-{% endfor %}
-## Published covers
+- 15 certificates from the Corporate Finance Institute in capital markets, trading, derivatives and portfolio management: {{ site.cfi }}
+- AS in Graphic Design, Art Institute of Fort Lauderdale
 
-{% for book in site.data.covers %}- {{ book.title }} by {{ book.author }}
-{% endfor %}- The Tracks trilogy ({% for book in site.data.series %}{{ book.title }}{% unless forloop.last %}, {% endunless %}{% endfor %}) by J. Gabriel Gates and Charlene Keel
+Trading content is for information only and is not investment advice.

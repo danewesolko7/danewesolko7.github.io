@@ -1,15 +1,13 @@
 {%- comment -%}
   Global header. The links come from _data/nav.yml and are the same on every page;
-  items with `cta: true` (Start a project → /contact/) render as a button at the end,
-  unless the page sets its own nav_cta, which replaces them.
+  items with `cta: true` (Contact) render as a button at the end.
   Page front matter can set:
     crumb:   text after the DW mark, e.g. "Book Cover Design"
-    nav_cta: { label, href } — button that replaces the nav.yml one, e.g. a link to the page's form
 {%- endcomment -%}
 <header class="topbar">
   <div class="topbar__inner wrap">
     <div class="topbar__brand">
-      <a href="{{ '/' | relative_url }}"{% unless page.crumb %} aria-label="Dane Wesolko, home"{% endunless %}>DW{% if page.crumb %}<span class="topbar__crumb">/ {{ page.crumb }}</span>{% endif %}</a>
+      <a href="{{ '/' | relative_url }}"{% unless page.crumb %} aria-label="Dane-Michael Wesolko, home"{% endunless %}>DW{% if page.crumb %}<span class="topbar__crumb">/ {{ page.crumb }}</span>{% endif %}</a>
     </div>
     <nav aria-label="Primary">
       <button type="button" class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="topnav">Menu</button>
@@ -19,13 +17,9 @@
         {%- for item in links %}
         <li><a href="{{ item.href | relative_url }}"{% if item.href == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {%- endfor %}
-        {%- if page.nav_cta %}
-        <li><a class="topnav__cta" href="{{ page.nav_cta.href }}">{{ page.nav_cta.label }}</a></li>
-        {%- else %}
         {%- for item in buttons %}
         <li><a class="topnav__cta" href="{{ item.href | relative_url }}"{% if item.href == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {%- endfor %}
-        {%- endif %}
       </ul>
     </nav>
   </div>

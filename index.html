@@ -1,49 +1,58 @@
 ---
 layout: default
 permalink: /
-title: Dane Wesolko — Product Designer and Graphic Designer
-description: Dane Wesolko designs software for hard problems and still takes on print, brand identity, and book covers. Eight years in print, ten in software.
+title: Dane-Michael Wesolko — Designer, Builder and Trader
+description: "I'm a designer, builder and trader. I get curious, dig in until I understand how something really works, then make it simpler for the people who use it."
 og_type: profile
 schema_type: ProfilePage
 image: /assets/img/og/home.png
-image_alt: "Dane Wesolko — Product Designer and Graphic Designer"
+image_alt: "Dane-Michael Wesolko — learn how it really works, then make it simpler"
 styles: [home]
 ground: paper
 hero:
-  title: "Print taught me discipline.<br><em>Software taught me systems.</em>"
-  lead: "I'm Dane Wesolko. I spent eight years in print and ten in software. I design software for hard problems, and I still take on print, brands, and book covers."
-  aside: career-bar
-habits:
-  - { title: "Grid and type", text: "I learned layout in print. It still shapes every screen I design." }
-  - { title: "Research and testing", text: "Interviews, workshops, and usability tests come before the pixels." }
-  - { title: "I build what I design", text: "HTML, CSS, JavaScript, and WordPress. I've written front ends, not just handed them off." }
-  - { title: "Systems, not one-offs", text: "A logo that runs through menus and flyers. A component library that runs through a platform." }
-  - { title: "Business sense", text: "I've started businesses and sold one. I taught myself trading, corporate finance, and digital marketing." }
-  - { title: "Leadership", text: "I led an AI/ML lab, and I mentor designers on ADPList." }
+  kicker: "Dane-Michael Wesolko"
+  title: "Learn how it really works. <em>Then make it simpler.</em>"
+  lead: "I'm a designer, builder and trader. I get curious, dig in until I understand how something really works, then make it simpler for the people who use it."
+  actions:
+    - { label: "Get in touch", href: "/contact/" }
+    - { label: "See the work", href: "/work/", style: outline }
 ---
 
 <section class="section wrap" id="work" aria-labelledby="work-h">
-  {% include section-head.html label="Three kinds of work" id="work-h" %}
-  <div class="section__body section__body--full posters">
-    {%- for s in site.data.services %}
-    <article class="poster poster--{{ s.key }} on-{{ s.color }}">
-      <p class="label">0{{ forloop.index }} — {{ s.title }}</p>
-      <h3 class="poster__head">{{ s.head }}</h3>
-      <p>{{ s.desc }}</p>
-      <div class="poster__thumbs">
-        {%- for t in s.thumbs %}
-        <img src="{{ t.src | relative_url }}" width="{{ t.width }}" height="{{ t.height }}" alt="{{ t.alt | escape }}" loading="lazy" decoding="async">
-        {%- endfor %}
+  {% include section-head.html label="Work" title="The rooms change. The way I work doesn't." intro="Fifteen years inside regulated, technical products: nuclear operations, federal systems, health data, clinical supply, payments and retail." id="work-h" %}
+  <ul class="section__body section__body--full cards">
+    {%- for item in site.data.work %}{% if item.featured %}
+    <li class="card">
+      {% include shot.html file=item.image alt=item.image_alt width=item.image_width placeholder=item.title sizes="(min-width: 1024px) 380px, (min-width: 600px) 50vw, 100vw" class="card__shot" %}
+      <div class="card__text">
+        <p class="label card__company">{{ item.company }}</p>
+        <h3 class="card__title">{{ item.title }}</h3>
+        <p class="card__summary">{{ item.summary }}</p>
+        <a class="link card__link" href="{{ item.url }}">Case study<span class="visually-hidden">: {{ item.title }}</span></a>
       </div>
-      <a class="poster__cta" href="{{ s.href | relative_url }}">{{ s.cta }}</a>
-    </article>
-    {%- endfor %}
-  </div>
+    </li>
+    {%- endif %}{% endfor %}
+  </ul>
+  <a class="more" href="{{ '/work/' | relative_url }}">All work</a>
 </section>
 
-<section class="section wrap" id="why" aria-labelledby="why-h">
-  {% include section-head.html label="Why one designer" title="The same habits run through all of it." id="why-h" %}
-  <div class="section__body">
-    {% include points.html items=page.habits cols=3 %}
-  </div>
+<section class="section wrap" id="ai" aria-labelledby="ai-h">
+  {% include section-head.html label="AI experiments" title="Taking AI apart to see what it can really carry." intro="I test AI on real problems, not demos, to find out how much of the work it can do and where a person still has to make the call." id="ai-h" %}
+  <ul class="section__body section__body--full experiments">
+    {%- for item in site.data.experiments %}
+    <li class="experiment">
+      <p class="label experiment__kicker">{{ item.tagline }}{% if item.status %} <span class="tag">{{ item.status }}</span>{% endif %}</p>
+      <h3 class="experiment__title">{{ item.title }}</h3>
+      <p class="experiment__text">{{ item.summary }}</p>
+      <a class="link experiment__link" href="{{ item.url }}">Read the article<span class="visually-hidden">: {{ item.title }}</span></a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <a class="more" href="{{ '/ai-experiments/' | relative_url }}">All experiments</a>
+</section>
+
+<section class="section wrap" id="writing" aria-labelledby="writing-h">
+  {% include section-head.html label="Writing" title="Notes on what I build, what breaks and what I learn." id="writing-h" %}
+  {% include posts.html items=site.data.writing limit=3 %}
+  <a class="more" href="{{ '/writing/' | relative_url }}">All writing</a>
 </section>

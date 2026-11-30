@@ -4,10 +4,10 @@
     title       h1; <em> marks the highlighted words
     tag         label in the row's left column (used with variant: label)
     lead        intro paragraph;  lead_pull: true sets it at 28px
-    actions     true = "Start a project" (#start) and "See the work" (#work) buttons
-    stats       [{ value, label, wide }] key facts;  stats_wide: true puts them on their own row
+    actions     [{ label, href, style }] buttons (style: primary | outline)
+    stats       [{ value, label }] key facts
     aside       name of an include in _includes/hero/ for the right column
-    statement   text for the right column instead of an aside;  statement_h2: true sets it at h2 size
+    statement   text for the right column instead of an aside
     variant     top | label (see .hero in components.css)
 {%- endcomment -%}
 {%- assign h = page.hero -%}
@@ -26,24 +26,21 @@
       {%- if h.lead %}
       <p class="hero__lead{% if h.lead_pull %} hero__lead--pull{% endif %}">{{ h.lead }}</p>
       {%- endif %}
-      {%- if h.actions and h.aside != "actions" %}
+      {%- if h.actions %}
       {% include hero/actions.html %}
       {%- endif %}
-      {%- if h.stats and h.stats_wide != true %}
+      {%- if h.stats %}
       {% include hero/stats.html %}
       {%- endif %}
     </div>
     {%- if h.statement %}
-    <p class="hero__aside hero__statement{% if h.statement_h2 %} hero__statement--h2{% endif %}">{{ h.statement }}</p>
+    <p class="hero__aside hero__statement">{{ h.statement }}</p>
     {%- elsif h.aside %}
     <div class="hero__aside">
       {%- include hero/{{ h.aside }}.html %}
     </div>
     {%- endif %}
   </div>
-  {%- endif %}
-  {%- if h.stats and h.stats_wide %}
-  {% include hero/stats.html %}
   {%- endif %}
 </section>
 {%- endif %}

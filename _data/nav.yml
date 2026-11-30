@@ -1,14 +1,12 @@
 # Global header links, the same on every page. `cta: true` renders a link as a button, unless the page sets `nav_cta:`, which replaces it.
-- label: Home
-  href: /
+- label: Work
+  href: /work/
+- label: AI experiments
+  href: /ai-experiments/
+- label: Writing
+  href: /writing/
 - label: About
   href: /about/
-- label: Product Design
-  href: /product-design/
-- label: Graphic Design
-  href: /graphic-design/
-- label: Book Covers
-  href: /book-cover-design.html
-- label: Start a project
+- label: Contact
   href: /contact/
   cta: true

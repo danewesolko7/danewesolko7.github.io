@@ -1,6 +1,6 @@
 # Site settings — available in templates as site.<key>
-title: Dane Wesolko
-description: "Product designer and graphic designer. Eight years in print, ten in software: energy, pharma, cybersecurity and enterprise SaaS, plus brands and book covers."
+title: Dane-Michael Wesolko
+description: "Designer, builder and trader. Fifteen years inside regulated, technical products. I dig in until I understand how something really works, then make it simpler."
 lang: en
 locale: en_US
 
@@ -15,38 +15,46 @@ image: /assets/img/og/home.png
 
 # Who the site is about — used in structured data (JSON-LD) and the footer.
 person:
-  name: Dane Wesolko
-  job_title: Product Designer and Graphic Designer
+  name: Dane-Michael Wesolko
+  job_title: Principal AI Designer and Design Engineer
   email: danewesolko@gmail.com
   alumni_of: The Art Institute of Fort Lauderdale
   knows_about:
     - Product design
-    - User experience (UX) design
     - AI product design
-    - Enterprise SaaS
-    - Design leadership
+    - Agentic workflows
+    - Generative prototyping
+    - Design engineering
+    - Front-end development (HTML, CSS, JavaScript)
+    - Accessibility (WCAG 2.2)
+    - Design systems
+    - User research
+    - Nasdaq futures trading
+    - Capital markets
     - Graphic design
-    - Editorial and magazine design
-    - Cover illustration
-    - Brand identity
-    - Print design and advertising
     - Book cover design
-    - Art direction
   same_as:
     - "https://www.linkedin.com/in/dane-michael-wesolko/"
     - "https://brains42069.substack.com/"
+    - "https://danewesolko.medium.com/"
+    - "https://credentials.corporatefinanceinstitute.com/profile/danewesolko386666/wallet"
 
 # Shortcuts used by templates
 email: danewesolko@gmail.com
 linkedin: "https://www.linkedin.com/in/dane-michael-wesolko/"
+substack: "https://brains42069.substack.com/"
+medium: "https://danewesolko.medium.com/"
+cfi: "https://credentials.corporatefinanceinstitute.com/profile/danewesolko386666/wallet"
 
 # Search engine verification — paste the content="" value from each tool.
 verification:
   google: ""   # Google Search Console → HTML tag method
   bing: ""     # Bing Webmaster Tools → meta tag method
 
-# Analytics — Google Analytics snippet lives in _includes/analytics.html.
+# Analytics — Google Analytics 4. It loads only after a visitor accepts the
+# consent banner (_includes/consent.html + site.js), and only in production builds.
 analytics: true
+ga_id: G-G6KMQXBH8H
 
 # New pages get clean URLs (/about/ instead of /about.html).
 # Existing pages pin their own permalink so old links keep working.
@@ -57,6 +65,7 @@ theme: null
 
 plugins:
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 exclude:
   - Gemfile

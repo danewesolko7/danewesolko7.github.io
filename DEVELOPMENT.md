@@ -46,15 +46,15 @@ To match a newer GitHub Pages release later, compare https://pages.github.com/ve
 
 ```
 _config.yml              site settings (title, email, LinkedIn, plugins)
-_layouts/default.html    page shell: head, color field (top bar + hero), main, footer, scripts
-_includes/               head · topbar · hero (+ hero/ asides) · footer · section-head · points · faq · shot
-_data/                   lists rendered by pages (work, experience, covers, packages…)
+_layouts/default.html    page shell: head, color field (top bar + hero), main, footer, site.js
+_includes/               head · topbar · hero (+ hero/ asides) · footer · section-head · points · shot · case · posts
+_data/                   lists rendered by pages (work, experiments, writing, cv, covers…)
 _templates/page.html     starter for a new page (never published)
 assets/css/tokens.css    palette, type scale, layout, and the ground / field / band scopes. Change the look here
 assets/css/base.css      element defaults, focus, skip link
 assets/css/components.css  every shared component
 assets/css/pages/        CSS only one page uses
-assets/js/               nav.js (every page) + opt-in page scripts
+assets/js/               site.js: the mobile menu and the no-widows pass (every page)
 assets/img/              images: covers/, graphic/, work/ (JPG masters + the WebP the pages use), og/ share cards
 scripts/                 make-og.sh + og-card.html share images, make-webp.py WebP images (not published)
 robots.txt, llms.txt, site.webmanifest, favicon.ico   root files for crawlers and browsers
@@ -78,7 +78,7 @@ The JPGs aren't published (`exclude:` in `_config.yml`); they're the masters for
 
 ## Forms
 
-Forms post to FormSubmit (`https://formsubmit.co/<email>`) and return visitors to `/thanks/` via the hidden `_next` field. Copy the hidden fields from an existing form. The first submission to a new address triggers a confirmation email that has to be clicked before messages arrive.
+The contact form posts to FormSubmit (`https://formsubmit.co/<email>`) and returns visitors to `/thanks/` via the hidden `_next` field. Copy its hidden fields for any new form. The first submission to a new address triggers a confirmation email that has to be clicked before messages arrive.
 
 ## SEO and GEO
 
@@ -89,7 +89,6 @@ Every page gets the following from `_includes/seo.html` and `_includes/schema.ht
 | `title`, `description` | `<title>`, meta description, Open Graph and Twitter tags. Keep titles under ~60 characters and descriptions under ~160 |
 | `image`, `image_alt` | Share image (1200×630). Defaults to `site.image` |
 | `og_type: profile`, `schema_type: ProfilePage` | Used on the home page so search and AI engines read it as a person's profile |
-| `schema: <name>` | Adds `_includes/schema/<name>.html` to the page's JSON-LD (e.g. Service + FAQPage on the book page) |
 | `noindex: true` | Keeps a page out of search results |
 
 Site-wide:
@@ -99,7 +98,7 @@ Site-wide:
 - **`/llms.txt`** — a plain summary of the site for AI tools, built from `_data/`.
 - **Icons** — `favicon.ico`, `assets/icons/` (SVG, Apple touch, 192/512), and `site.webmanifest`.
 - **Search Console / Bing** — paste verification codes into `verification:` in `_config.yml`.
-- **Analytics** — paste the snippet into `_includes/analytics.html` and set `analytics: true`. It only loads in production builds.
+- **Analytics** — Google Analytics 4 (`ga_id:` in `_config.yml`, `analytics: true` to turn it on). It loads only after a visitor accepts the cookie banner (`_includes/consent.html`, handled in `site.js`), and the banner and "Cookie settings" footer link only exist in production builds, so the local preview sends nothing. The choice is stored in `localStorage` under `consent`. If what Analytics collects changes, update the privacy page.
 - **Domain** — the site lives at `danewesolko7.github.io` (`url:` in `_config.yml`). `danewesolko.com` forwards there through GoDaddy. Don't add a `CNAME` file or set a custom domain in GitHub Pages settings: GitHub would redirect back to the domain and create a loop.
 
 Check structured data after changes with https://search.google.com/test/rich-results or https://validator.schema.org.
@@ -111,10 +110,12 @@ Check structured data after changes with https://search.google.com/test/rich-res
 - Breakpoints: 600px (two-column card grids) and 1024px (desktop: 12-column grid, desktop type scale, inline nav).
 - A component used by two pages belongs in `components.css`. A component used by one page belongs in `pages/`.
 - No border radius, no shadows. Rules (1, 2, 4px) and color fields do the structural work.
+- Accessibility target is WCAG 2.2 AAA where possible, AA everywhere: text contrast 7:1 (4.5:1 for large text), focus rings 3:1 against their background (`--focus` is set per ground in `tokens.css`), targets at least 44×44px, paragraphs shorter than 80 characters (66ch). The brighter `*-display` colors are only for large display type.
+- No widows: headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`, and `site.js` joins the last two words of each block unless the pair would overflow its column. If a widow shows up, fix the layout (size or column) rather than the copy.
 
 ## Look
 
-Helvetica Neue (system font, no web font), a 12-column grid, a primary palette and large type. Each service has its own color: product = ink, graphic = red, book covers = blue.
+Helvetica Neue (system font, no web font), a 12-column grid, a primary palette and large type. Work is dark, featured projects and AI experiments sit on blue, print is red, book covers are blue, contact is yellow.
 
 | Front matter | Effect |
 |---|---|
@@ -128,16 +129,18 @@ Helvetica Neue (system font, no web font), a 12-column grid, a primary palette a
 | Class / include | Use |
 |---|---|
 | `.wrap`, `.grid12` | 1184px content column with 20/48px margins; 12-column grid on desktop |
-| `.section` + `section-head.html` | Numbered section: 2px rule, auto number, label, h2, intro. `--aside` puts a label-only head beside the body, `--form` puts the text beside a form. `.section__body` (`--full`) and `.section__sub` place the content |
+| `.section` + `section-head.html` | Numbered section: 2px rule, auto number, label, h2, intro. `--aside` puts a label-only head beside the body. `.section__body` (`--full`) and `.section__sub` place the content |
 | `.band` + `.band-ink` / `.ground-*` | Full-width color strip around a section |
 | `.label`, `.h2`, `.lead`, `.pull`, `.muted`, `.link` | Type roles |
 | `.btn` + `--primary`, `--outline`, `--block`, `--arrow` | Buttons. Group them in `.actions` |
-| `points.html` → `.points` (`--2 --3 --4`, `--steps`) | Ruled title + text items in columns; steps get a 4px accent rule |
-| `.list` (`--2 --4 --lg --sm`) | Ruled `<ul>` |
+| `points.html` → `.points` (`--2 --4`) | Ruled title + text items in columns; `numbered=true` labels them 01, 02… |
+| `.list` (`--2 --lg`) | Ruled `<ul>` |
 | `.entries` / `.entry` (`--wide`) | CV jobs and portfolio items on an 11-column grid |
-| `.stats` (`--wide`) | Key facts `<dl>` in a hero |
-| `.cta-strip` | Bordered line of copy + button |
+| `.stats` | Key facts `<dl>` in a hero |
 | `.figure` | Image + caption |
-| `faq.html` → `.faq` | One-open-at-a-time accordion (native `<details name>`) |
+| `case.html` → `.case` + `.steps` | Featured project: screenshot beside Curious / Dug in / Made it simpler, on blue (Work, AI experiments) |
+| `shot.html` | 4:3 screenshot with its 720w version; with no `file`, a dark placeholder showing `placeholder` text |
+| `.cards` / `.card` | Dark project cards: screenshot, company, title, summary, link |
+| `posts.html` → `.posts` | Dated article list from `_data/writing.yml` (`limit=` for previews) |
+| `.tag`, `.more` | Boxed status label; arrow link under a preview |
 | `.form`, `.field` (`--half`), `.field__hint` | Forms: bottom-border fields, two columns from 600px |
-| `.service-link`, `.on-ink / .on-red / .on-blue` | Service row with a color bar; service color fills |

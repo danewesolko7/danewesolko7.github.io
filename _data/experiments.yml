@@ -1,0 +1,23 @@
+# AI experiments page, in display order. Also feeds the home page preview.
+# image: file in assets/img/work/ (4:3, 1440px wide, with a -720 version).
+#   Leave image out to show a placeholder.
+# status: optional tag, e.g. "Detailed design"
+- title: "NasDash"
+  tagline: "A trading desk for everyday traders"
+  status: "Detailed design"
+  image: nasdash.webp
+  image_alt: "NasDash execute screen on a monitor, in paper mode: a trade card proposing a long if 29,761 holds on retest with a risk gate and Pre-arm button, a one-minute MNQ chart marked with box high, retest zone, box low and sweep low levels, and a depth-of-market ladder with Buy and Sell buttons"
+  summary: "Describe your setup, prove it on past data, and let the system enforce it."
+  curious: "Why do traders break their own rules when it matters most? I've done it myself."
+  dug_in: "Studied my own trades and the best short-term traders, and designed close to 60 screens with AI."
+  simpler: "Describe your setup, prove it on past data, and let the system enforce it. Agents do the work; you approve the risk."
+  url: "https://www.linkedin.com/pulse/nasdash-institutional-desk-everyday-traders-dane-michael-wesolko-39nac/"
+- title: "The studio kit"
+  tagline: "An AI design studio"
+  image: studio-kit.webp
+  image_alt: "The studio kit project dashboard on a laptop: a ten-stage pipeline at stage 7 of 10, comp and craft, with gate G3 waiting for approval; a list of agents and their status; three comp options ranked by the critic; a design review of option A; and the decisions made at earlier gates"
+  summary: "A 25-page website for a real business in under a day, with me making the calls at every gate."
+  curious: "Why does AI give everyone the same landing page?"
+  dug_in: "Wrote my design process down precisely enough for agents to run it: ten stages, 13 skills and an independent critic."
+  simpler: "A 25-page website for a real business in under a day, with me making the calls at every gate."
+  url: "https://www.linkedin.com/pulse/master-landscape-website-built-agent-run-design-studio-wesolko-jbrec/"

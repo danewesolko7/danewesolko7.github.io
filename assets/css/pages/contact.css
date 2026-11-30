@@ -6,13 +6,14 @@
 .contact{max-width:1280px;margin-inline:auto;counter-increment:section;}
 .contact__intro{
   --accent:var(--c-yellow);
+  --focus:var(--focus-dark);
   display:flex;
   flex-direction:column;
   gap:12px;
   padding:40px var(--margin);
 }
 .contact__email{color:var(--accent);}
-.contact__links{display:flex;flex-direction:column;gap:8px;}
+.contact__links{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;}
 .contact__links a{display:inline-flex;align-items:center;min-height:var(--tap);}
 .contact__form{padding:32px var(--margin) 48px;}
 
@@ -49,23 +50,3 @@
   .choice span{padding:0 16px;font-size:var(--fs-body);}
 }
 
-/* pick the service: one tile per service, in its color */
-.tiles{display:grid;gap:12px;}
-.tile{
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:24px;
-  padding:20px;
-}
-.tile:hover{text-decoration:none;outline:4px solid var(--c-ink);outline-offset:-4px;}
-.tile__text{display:flex;flex-direction:column;gap:6px;}
-.tile__title{font-size:22px;font-weight:700;letter-spacing:var(--ls-h3);}
-.tile__cta{margin-top:6px;text-decoration:underline;text-underline-offset:3px;}
-@media (min-width:1024px){
-  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
-  .tile{min-height:280px;padding:24px;}
-  .tile__text{gap:8px;}
-  .tile__title{font-size:28px;}
-  .tile__cta{margin-top:8px;}
-}

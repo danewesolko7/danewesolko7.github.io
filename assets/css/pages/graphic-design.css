@@ -16,9 +16,13 @@
 }
 
 /* images under a work item: two across; one alone stays narrow; three across */
-.pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px;}
+/* one column on phones, so captions have room */
+.pieces{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px;}
+@media (min-width:600px){
+  .pieces{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .pieces--3{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
 .pieces--1{grid-template-columns:minmax(0,280px);}
-.pieces--3{grid-template-columns:repeat(3,minmax(0,1fr));}
 .piece img{width:100%;}
 @media (min-width:1024px){.pieces{gap:12px;}}
 
@@ -30,20 +34,3 @@
    (columns in proportion to each image's width-to-height ratio) */
 .pieces--case{grid-template-columns:1fr;gap:16px;}
 @media (min-width:600px){.pieces--case{grid-template-columns:1.48fr 1.94fr;}}
-
-/* ways to work together: three bordered cards */
-.ways{display:grid;gap:12px;}
-.way{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  border:2px solid var(--fg);
-  padding:18px;
-}
-.way__num{color:var(--accent);}
-.way__title{font-size:var(--fs-h3-lg);letter-spacing:var(--ls-h3);}
-.way__link{display:flex;align-items:center;min-height:var(--tap);margin-top:auto;color:var(--accent);}
-@media (min-width:1024px){
-  .ways{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
-  .way{min-height:200px;padding:24px;}
-}

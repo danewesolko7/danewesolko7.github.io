@@ -1,0 +1,7 @@
+/* ==========================================================================
+   Work and AI experiments pages — styles nothing else uses.
+   ========================================================================== */
+
+/* more room between the featured case cards */
+.stack--lg{gap:16px;}
+@media (min-width:1024px){.stack--lg{gap:32px;}}

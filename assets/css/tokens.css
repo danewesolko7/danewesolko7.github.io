@@ -9,20 +9,22 @@
    ========================================================================== */
 
 :root{
-  /* palette — every pair used here is checked for WCAG 2.2 AA */
+  /* palette — every text pair used here meets WCAG 2.2 AAA (7:1, or 4.5:1 for large
+     text). The *-display colors are brighter and used only on large display type. */
   --c-ink:#111111;
   --c-ink-page:#0E0E0E;
   --c-card-dark:#1A1A1A;
   --c-paper:#F3F1EC;
   --c-white:#FFFFFF;
-  --c-red:#C4241A;
-  --c-red-on-dark:#FF5C4D;
-  --c-blue:#0F5FB3;
-  --c-blue-mid:#3D74C2;
+  --c-red:#9F1810;
+  --c-red-display:#C4241A;
+  --c-red-on-dark:#FF8070;
+  --c-red-on-dark-display:#FF5C4D;
+  --c-blue:#0B4F96;
   --c-blue-on-dark:#7FB2EC;
   --c-yellow:#F2C230;
   --c-text-paper:#3D3A35;
-  --c-text-grey:#595959;
+  --c-text-grey:#4D4D4D;
   --c-text-dark:#F2F0EA;
   --c-text-dark-muted:#C9C6BF;
   --c-text-dark-soft:#B5B2AB;
@@ -30,7 +32,10 @@
   --c-rule-white:#D9D9D9;
   --c-rule-dark:#333333;
   --c-rule-footer:#444444;
-  --focus:#0F5FB3;
+  --focus-light:#0B4F96;     /* focus ring on light grounds */
+  --focus-dark:#7FB2EC;      /* on ink and dark cards */
+  --focus-on-color:#F2C230;  /* on red and blue fields */
+  --focus:var(--focus-light);
 
   /* type — mobile values; desktop values below */
   --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -42,9 +47,8 @@
   --fs-h3-lg:22px;
   --fs-pull:22px;
   --fs-h2:32px;
-  --fs-price:44px;
   --fs-footer:44px;
-  --fs-h1:48px;
+  --fs-h1:clamp(34px, 11vw, 48px);  /* 48px from 437px wide; smaller on the narrowest phones */
 
   --ls-caps:0.08em;
   --ls-h3:-0.02em;
@@ -70,7 +74,6 @@
     --fs-h3-lg:28px;
     --fs-pull:28px;
     --fs-h2:56px;
-    --fs-price:56px;
     --fs-footer:72px;
     --fs-h1:96px;
     --ls-h2:-0.04em;
@@ -93,6 +96,7 @@
   --soft:var(--c-text-grey);
   --rule:var(--c-rule-paper);
   --accent:var(--c-red);
+  --accent-display:var(--c-red-display);
   --btn-bg:var(--c-red);
   --btn-fg:var(--c-white);
   --btn-hover-bg:var(--c-ink);
@@ -109,6 +113,8 @@
   --soft:var(--c-text-dark-soft);
   --rule:var(--c-rule-dark);
   --accent:var(--c-red-on-dark);
+  --accent-display:var(--c-red-on-dark-display);
+  --focus:var(--focus-dark);
   --btn-bg:var(--c-red);
   --btn-fg:var(--c-white);
   --btn-hover-bg:var(--c-text-dark);
@@ -119,6 +125,7 @@
 /* ---------- accent: book covers swaps red for blue ---------- */
 .accent-blue{
   --accent:var(--c-blue);
+  --accent-display:var(--c-blue);
   --btn-bg:var(--c-blue);
 }
 
@@ -130,10 +137,12 @@
   --soft:var(--c-text-dark-soft);
   --rule:var(--c-rule-dark);
   --accent:var(--c-red-on-dark);
+  --accent-display:var(--c-red-on-dark-display);
+  --focus:var(--focus-dark);
   background:var(--bg);
   color:var(--fg);
 }
-.accent-blue .band-ink{--accent:var(--c-blue-on-dark);}
+.accent-blue .band-ink{--accent:var(--c-blue-on-dark);--accent-display:var(--c-blue-on-dark);}
 
 /* ---------- color fields: header + hero on Graphic, Book, Contact, Thanks ---------- */
 .field-red,
@@ -149,6 +158,7 @@
   --btn-hover-bg:var(--c-ink);
   --btn-hover-fg:var(--c-white);
   --highlight:var(--c-yellow);
+  --focus:var(--focus-on-color);
   background:var(--bg);
   color:var(--fg);
 }
@@ -164,17 +174,7 @@
   --btn-fg:var(--c-white);
   --btn-hover-bg:var(--c-white);
   --btn-hover-fg:var(--c-ink);
+  --focus:var(--c-ink);
   background:var(--bg);
   color:var(--fg);
 }
-
-/* ---------- service colors: posters, tiles, color bars ---------- */
-.on-ink,
-.on-red,
-.on-blue{
-  --fg:var(--c-white);
-  background:var(--c-ink);
-  color:var(--fg);
-}
-.on-red{background:var(--c-red);}
-.on-blue{background:var(--c-blue);}

@@ -2,8 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% include seo.html %}
 {%- case page.field -%}
-  {%- when "red" %}{% assign theme_color = "#C4241A" -%}
-  {%- when "blue" %}{% assign theme_color = "#0F5FB3" -%}
+  {%- when "red" %}{% assign theme_color = "#9F1810" -%}
+  {%- when "blue" %}{% assign theme_color = "#0B4F96" -%}
   {%- when "yellow" %}{% assign theme_color = "#F2C230" -%}
   {%- else -%}
     {%- case page.ground -%}
@@ -24,6 +24,3 @@
 <link rel="stylesheet" href="{{ '/assets/css/pages/' | append: style | append: '.css' | relative_url }}">
 {%- endfor %}
 {% include schema.html %}
-{%- if site.analytics and jekyll.environment == "production" %}
-{% include analytics.html %}
-{%- endif %}

@@ -1,28 +1,27 @@
 ---
 layout: default
-title: Graphic Design for Print and Brands — Dane Wesolko
-description: "Graphic design built for print: magazine art direction, award-winning cover illustration, identity and print marketing for publishers, hotels and brands."
+title: Print and Graphic Design — Dane-Michael Wesolko
+description: "Before software, Dane-Michael Wesolko designed for print: magazine art direction, ASHPE award-winning cover illustration, identity and advertising for publishers, hotels and brands."
 image: /assets/img/og/graphic-design.png
-image_alt: "Graphic design by Dane Wesolko — built for print"
-schema: graphic-design
-crumb: Graphic Design
-nav_cta: { label: Start a project, href: "#start" }
+image_alt: "Print and graphic design by Dane-Michael Wesolko"
+crumb: Print
 styles: [graphic-design]
-scripts: [package-select]
 ground: paper
 field: red
 hero:
-  kicker: "Graphic design — editorial, identity, advertising"
+  kicker: "Print — editorial, identity, advertising"
   title: "Graphic design, built for print."
-  lead: "Magazines, identities, and advertising for publishers, hotels, restaurants, and brands."
+  lead: "Where it started: magazines, identities and advertising for publishers, hotels, restaurants and brands."
   variant: top
-  actions: true
+  actions:
+    - { label: "See book covers", href: "/book-cover-design.html" }
+    - { label: "Back to About", href: "/about/", style: outline }
   stats:
     - { value: "ASHPE Bronze", label: "Best cover illustration" }
     - { value: "Art Director", label: "Health Communications" }
   aside: award-cover
 bring:
-  - { title: "Print literacy", text: "I build things that have to be made. A pocket mailer with slits for removable inserts, rebuilt from a physical proof, is the kind of job I like." }
+  - { title: "Print literacy", text: "Things that have to be made. A pocket mailer with slits for removable inserts, rebuilt from a physical proof." }
   - { title: "One system, many pieces", text: "A logo is the start. At Spartico it ran through the website, menus, and flyers. At Copperline it ran through cards, letterhead, and envelopes. In the media kit, three brands ran as one." }
   - { title: "Editorial range", text: "Covers, features, directory inserts, and full issues. I've laid out entire magazines, not just single spreads." }
   - { title: "Illustration with a point of view", text: "An ASHPE Bronze for cover illustration, and a June 2015 cover that was meant to be fun in a serious issue." }
@@ -31,11 +30,6 @@ mailer:
   - { title: "Rebuild the structure", text: "The mailer needed a pocket with slits so inserts could be added and removed." }
   - { title: "Make it editable", text: "The brief also asked for changes, so the new file was built to be modified, not just copied." }
   - { title: "Deliver", text: "Print-ready files for the reprint." }
-process:
-  - { num: "Step 1", title: "Brief", text: "Goals, audience, and where it will be used." }
-  - { num: "Step 2", title: "Concepts", text: "Sketches first, then a direction." }
-  - { num: "Step 3", title: "Layout", text: "Refined design and revisions." }
-  - { num: "Step 4", title: "Deliver", text: "Print-ready or web-ready files." }
 ---
 
 <section class="section wrap" id="work" aria-labelledby="work-h">
@@ -68,15 +62,11 @@ process:
       {%- endfor %}
     </div>
     {%- endfor %}
-    <div class="cta-strip">
-      <p class="cta-strip__text">Need something that's printed?</p>
-      <a class="btn btn--primary" href="#start">Start a project</a>
-    </div>
   </div>
 </section>
 
 <section class="section wrap" aria-labelledby="bring-h">
-  {% include section-head.html label="What I bring" title="Things that have to be made, not just shown." id="bring-h" %}
+  {% include section-head.html label="What I bring" title="Made to be printed, not just shown." id="bring-h" %}
   <div class="section__body">
     {% include points.html items=page.bring cols=4 %}
   </div>
@@ -100,54 +90,3 @@ process:
     </div>
   </section>
 </div>
-
-<section class="section wrap" id="engagements" aria-labelledby="ways-h">
-  {% include section-head.html label="Ways to work together" title="One piece, a whole system, or every issue." id="ways-h" %}
-  <div class="section__body ways">
-    {%- for plan in site.data.gd_engagements %}
-    <div class="way">
-      <span class="label way__num">0{{ forloop.index }}</span>
-      <h3 class="way__title">{{ plan.name }}</h3>
-      <p>{{ plan.summary }}</p>
-      <a class="label link way__link" href="#start" data-package="{{ plan.option | escape }}">Start one</a>
-    </div>
-    {%- endfor %}
-  </div>
-</section>
-
-<section class="section wrap" id="process" aria-labelledby="process-h">
-  {% include section-head.html label="Process" title="Sketch first, then a direction." id="process-h" %}
-  <div class="section__body">
-    {% include points.html items=page.process cols=4 steps=true ordered=true %}
-  </div>
-</section>
-
-<section class="section section--aside wrap" id="faq" aria-labelledby="faq-h">
-  {% include section-head.html label="Questions" id="faq-h" %}
-  <div class="section__body">
-    {% include faq.html items=site.data.gd_faq name="gd-faq" %}
-  </div>
-</section>
-
-<section class="section section--form wrap" id="start" aria-labelledby="start-h">
-  {% include section-head.html label="Start a project" title="Tell me what needs to be made." intro="The piece, where it will be used, and the deadline." stacked=true email=true id="start-h" %}
-  <form class="form" action="https://formsubmit.co/{{ site.email }}" method="POST">
-    <input type="hidden" name="_subject" value="New graphic design inquiry">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="{{ '/thanks/' | absolute_url }}">
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-    <label class="field field--half"><span>Name <span class="field__hint">(required)</span></span><input type="text" name="name" autocomplete="name" required></label>
-    <label class="field field--half"><span>Email <span class="field__hint">(required)</span></span><input type="email" name="email" autocomplete="email" required></label>
-    <label class="field">Company<input type="text" name="company" autocomplete="organization"></label>
-    <label class="field field--half">Project type
-      <select name="package">
-        {%- for plan in site.data.gd_engagements %}
-        <option>{{ plan.option }}</option>
-        {%- endfor %}
-      </select>
-    </label>
-    <label class="field field--half">Deadline<input type="date" name="deadline"></label>
-    <label class="field">Notes<textarea name="notes" rows="3"></textarea></label>
-    <button type="submit" class="btn btn--primary btn--block">Start a conversation</button>
-  </form>
-</section>

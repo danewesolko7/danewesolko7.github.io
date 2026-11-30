@@ -1,0 +1,22 @@
+# Writing page, newest first. The home page shows the first three.
+# date: YYYY-MM-DD   source: where it's published
+- title: "NasDash: An Institutional Desk for Everyday Traders"
+  date: 2026-11-30
+  source: LinkedIn
+  summary: "Giving everyday traders the process and discipline big desks are built on."
+  url: "https://www.linkedin.com/pulse/nasdash-institutional-desk-everyday-traders-dane-michael-wesolko-39nac/"
+- title: "Master Landscape, a website built by an agent-run design studio"
+  date: 2026-11-19
+  source: LinkedIn
+  summary: "25 pages in under a day, and the ten corrections that mattered."
+  url: "https://www.linkedin.com/pulse/master-landscape-website-built-agent-run-design-studio-wesolko-jbrec/"
+- title: "From Prompts to a Studio: Building an AI Design Playbook"
+  date: 2026-11-12
+  source: LinkedIn
+  summary: "AI didn't replace the design process. It made me write it down."
+  url: "https://www.linkedin.com/pulse/from-prompts-studio-building-ai-design-playbook-dane-michael-wesolko-a2tjc/"
+- title: "Opening the Front Door to HUD's Servicer Scorecard"
+  date: 2026-10-21
+  source: Substack
+  summary: "What if signing in to a federal tool didn't start with a wall of legal text?"
+  url: "https://brains42069.substack.com/p/opening-the-front-door-to-huds-servicer"

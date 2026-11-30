@@ -1,13 +1,12 @@
 {%- comment -%}
   Ruled title + text items in columns.
     items     [{ title, text, num }]   num: optional label above the title ("Step 1")
-    cols      2 | 3 | 4 (desktop columns)
+    cols      2 | 4 (desktop columns)
     numbered  true labels items 01, 02… when they have no num
-    steps     true for the thick accent rule (process steps)
     ordered   true renders an <ol>
 {%- endcomment -%}
 {%- assign tag = 'ul' %}{% if include.ordered %}{% assign tag = 'ol' %}{% endif -%}
-<{{ tag }} class="points points--{{ include.cols | default: 4 }}{% if include.steps %} points--steps{% endif %}">
+<{{ tag }} class="points points--{{ include.cols | default: 4 }}">
   {%- for item in include.items %}
   <li class="point">
     {%- if item.num %}

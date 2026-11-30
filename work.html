@@ -1,0 +1,52 @@
+---
+layout: default
+permalink: /work/
+redirect_from:
+  - /product-design/
+  - /product-design.html
+title: Work — Dane-Michael Wesolko
+description: "Fifteen years inside regulated, technical products: nuclear operations, federal systems, health data, clinical supply, payments and retail."
+image: /assets/img/og/work.png
+image_alt: "Work by Dane-Michael Wesolko — the rooms change, the way I work doesn't"
+schema_type: CollectionPage
+crumb: Work
+styles: [work]
+ground: dark
+hero:
+  kicker: "Work"
+  title: "The rooms change. <em>The way I work doesn't.</em>"
+  lead: "Fifteen years inside regulated, technical products: nuclear operations, federal systems, health data, clinical supply, payments and retail."
+---
+
+<section class="section wrap" id="featured" aria-labelledby="featured-h">
+  {% include section-head.html label="Featured" id="featured-h" %}
+  <div class="section__body section__body--full stack stack--lg">
+    {%- for item in site.data.work %}{% if item.featured %}
+    {% include case.html item=item %}
+    {%- endif %}{% endfor %}
+  </div>
+</section>
+
+<section class="section wrap" id="more" aria-labelledby="more-h">
+  {% include section-head.html label="More work" id="more-h" %}
+  <ul class="section__body section__body--full cards">
+    {%- for item in site.data.work %}{% unless item.featured %}
+    <li class="card">
+      {% include shot.html file=item.image alt=item.image_alt width=item.image_width placeholder=item.title sizes="(min-width: 1024px) 380px, (min-width: 600px) 50vw, 100vw" class="card__shot" %}
+      <div class="card__text">
+        <p class="label card__company">{{ item.company }}</p>
+        <h3 class="card__title">{{ item.title }}</h3>
+        <p class="card__summary">{{ item.summary }}</p>
+        {%- if item.url %}
+        <a class="link card__link" href="{{ item.url }}">Case study<span class="visually-hidden">: {{ item.title }}</span></a>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endunless %}{% endfor %}
+  </ul>
+</section>
+
+<section class="section section--aside wrap" aria-labelledby="clients-h">
+  {% include section-head.html label="Also worked with" id="clients-h" %}
+  <p class="section__body pull">Mercator Digital · SmartRecruiters · FitFame · Alt</p>
+</section>

@@ -1,0 +1,19 @@
+{%- comment -%}
+  Cookie consent banner. Google Analytics (site.ga_id) loads only after "Accept";
+  site.js shows the banner, stores the choice in localStorage ("consent": granted |
+  denied) and loads Analytics. Rendered only when analytics is on, in production
+  builds — so the local preview has no banner and sends no data.
+  Without JavaScript the banner stays hidden and Analytics never loads.
+{%- endcomment -%}
+{%- if site.analytics and site.ga_id and jekyll.environment == "production" %}
+<section class="consent" id="consent" data-ga="{{ site.ga_id }}" aria-labelledby="consent-h" hidden>
+  <div class="consent__inner">
+    <h2 class="label" id="consent-h">Cookies</h2>
+    <p class="consent__text">May I use Google Analytics cookies to count visits? Nothing else is tracked. <a class="link" href="{{ '/privacy/' | relative_url }}#analytics">Privacy policy</a></p>
+    <div class="consent__actions">
+      <button type="button" class="btn btn--primary" data-consent="granted">Accept</button>
+      <button type="button" class="btn btn--outline" data-consent="denied">Decline</button>
+    </div>
+  </div>
+</section>
+{%- endif %}

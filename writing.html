@@ -1,0 +1,27 @@
+---
+layout: default
+title: Writing — Dane-Michael Wesolko
+description: "Notes on what I build, what breaks and what I learn: AI design studios, trading desks and federal sign-in screens."
+image: /assets/img/og/writing.png
+image_alt: "Writing by Dane-Michael Wesolko — notes on what I build, what breaks and what I learn"
+schema_type: CollectionPage
+crumb: Writing
+ground: paper
+hero:
+  kicker: "Writing"
+  title: "Notes on what I build, what breaks and <em>what I learn.</em>"
+---
+
+<section class="section wrap" id="latest" aria-labelledby="latest-h">
+  {% include section-head.html label="Latest" id="latest-h" %}
+  {% include posts.html items=site.data.writing %}
+</section>
+
+<section class="section section--aside wrap" id="more" aria-labelledby="more-h">
+  {% include section-head.html label="More writing" id="more-h" %}
+  <ul class="section__body list list--lg">
+    <li><a class="link" href="{{ site.substack | append: 'archive' }}">Case studies and product design notes on Substack</a></li>
+    <li><a class="link" href="{{ site.medium }}">Earlier writing on Medium</a></li>
+    <li><a class="link" href="{{ site.linkedin }}">Articles on LinkedIn</a></li>
+  </ul>
+</section>
