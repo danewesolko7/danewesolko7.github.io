@@ -1,4 +1,4 @@
-// Site script: the mobile menu, cookie consent, and no widows (a last line holding a single word).
+// Site script: the mobile menu, cookie consent, external links in a new tab, and no widows (a last line holding a single word).
 
 // Mobile menu: toggle, close on link click / Escape / resize to desktop.
 (function(){
@@ -93,6 +93,20 @@
   var choice = stored();
   if(choice === 'granted') loadAnalytics();
   else if(choice !== 'denied') show();
+})();
+
+// External links (case studies, articles, social profiles) open in a new tab.
+// Screen readers hear "(opens in a new tab)" so the change of context isn't a surprise.
+(function(){
+  document.querySelectorAll('a[href]').forEach(function(a){
+    if(!/^https?:$/.test(a.protocol) || a.hostname === location.hostname) return;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    var note = document.createElement('span');
+    note.className = 'visually-hidden';
+    note.textContent = ' (opens in a new tab)';
+    a.appendChild(note);
+  });
 })();
 
 // No widows: join the last two words of each text block with a no-break space,
