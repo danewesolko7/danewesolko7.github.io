@@ -40,6 +40,8 @@ Contact: {{ site.person.email }}
 ## Credentials
 
 - 15 certificates from the Corporate Finance Institute in capital markets, trading, derivatives and portfolio management: {{ site.cfi }}
+- User Experience Design, CareerFoundry (2016)
+- 10 courses from LinkedIn Learning and Lynda.com (2017–2018): UX Foundations: Research; UX Research for Agile Teams; Creating a Design System with Sketch; Managing a Design System with Sketch; CSS: Design Systems and Architectures; Axure RP for UX Design; Freelancing and Consulting in User Experience; Learning Web Analytics; Google Analytics Essential Training; HTML5: Structure, Syntax, and Semantics
 - AS in Graphic Design, Art Institute of Fort Lauderdale
 
 Trading content is for information only and is not investment advice.
