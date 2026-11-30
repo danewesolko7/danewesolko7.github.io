@@ -1,5 +1,10 @@
 # Writing page, newest first. The home page shows the first three.
 # date: YYYY-MM-DD   source: where it's published
+- title: "Tidewater: Designing and Building With AI"
+  date: 2026-11-30
+  source: LinkedIn
+  summary: "From raw survey data to a tested prototype, and what AI did versus what I decided."
+  url: "https://www.linkedin.com/pulse/tidewater-designing-building-ai-dane-michael-wesolko-zhnyc/"
 - title: "NasDash: An Institutional Desk for Everyday Traders"
   date: 2026-11-30
   source: LinkedIn

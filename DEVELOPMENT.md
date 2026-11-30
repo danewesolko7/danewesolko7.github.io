@@ -142,5 +142,5 @@ Helvetica Neue (system font, no web font), a 12-column grid, a primary palette a
 | `shot.html` | 4:3 screenshot with its 720w version; with no `file`, a dark placeholder showing `placeholder` text |
 | `.cards` / `.card` | Dark project cards: screenshot, company, title, summary, link |
 | `posts.html` → `.posts` | Dated article list from `_data/writing.yml` (`limit=` for previews) |
-| `.tag`, `.more` | Boxed status label; arrow link under a preview |
+| `.tag`, `.more` | Status after a label, set off by a dot; arrow link under a preview |
 | `.form`, `.field` (`--half`), `.field__hint` | Forms: bottom-border fields, two columns from 600px |

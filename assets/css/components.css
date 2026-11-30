@@ -421,16 +421,12 @@ main{counter-reset:section;}
 @media (min-width:1024px){.legal-updated{margin-top:-56px;}}
 
 
-/* ---------- tag: small boxed label, e.g. a project's status ---------- */
+/* ---------- tag: a project's status after its label, set off by a dot ---------- */
 .tag{
-  display:inline-block;
-  margin-left:8px;
-  padding:2px 8px;
-  border:1px solid currentColor;
   font-size:var(--fs-label);
   letter-spacing:var(--ls-caps);
-  vertical-align:1px;
 }
+.tag::before{content:"\00b7\00a0" / "";}
 
 
 /* ---------- case: featured project told in three steps ----------

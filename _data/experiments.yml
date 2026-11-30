@@ -2,6 +2,16 @@
 # image: file in assets/img/work/ (4:3, 1440px wide, with a -720 version).
 #   Leave image out to show a placeholder.
 # status: optional tag, e.g. "Detailed design"
+- title: "Tidewater"
+  tagline: "Disruption alerts for a transit app"
+  status: "Prototype"
+  image: tidewater.webp
+  image_alt: "Tidewater transit app on three phones. A lock screen notification says the 07:42 to Central is cancelled by a signal failure at Harlow Junction, with 3 options ready. The disruption screen shows a Cancelled card expected to end 09:15 to 09:45, a step-free only toggle, and options ranked by arrival time: Harbour Line via Kingsway, 07:46 to 08:14, and Bus X4, 07:49 to 08:16. The home screen lists today's trips with the cancelled train and a See options button"
+  summary: "From raw survey data to a tested prototype, with agents doing the work and me making the calls."
+  curious: "When a trip broke down, 26 of 42 riders didn't know what to do next. How much of the fix could AI carry?"
+  dug_in: "Cleaned the survey data, let it correct my own persona, and defined 14 states, 11 notification rules and 96 strings before drawing a screen."
+  simpler: "Riders get a clear next step: the app suggests, never decides. Agents built it; an independent QA agent ran 279 checks and caught 21 defects."
+  url: "https://www.linkedin.com/pulse/tidewater-designing-building-ai-dane-michael-wesolko-zhnyc/"
 - title: "NasDash"
   tagline: "A trading desk for everyday traders"
   status: "Detailed design"
