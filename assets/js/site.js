@@ -109,6 +109,35 @@
   });
 })();
 
+// Contact form: show that it's sending, and if the form service hasn't answered
+// in 15 seconds, show the email address so the visitor isn't left waiting.
+(function(){
+  document.querySelectorAll('form').forEach(function(form){
+    var status = form.querySelector('[data-form-status]');
+    var btn = form.querySelector('button[type=submit]');
+    if(!status || !btn) return;
+    var label = btn.textContent, timer;
+    function reset(){
+      clearTimeout(timer);
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+    form.addEventListener('submit', function(){
+      status.hidden = true;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      timer = setTimeout(function(){ reset(); status.hidden = false; }, 15000);
+    });
+    // Coming back with the Back button (e.g. from the thanks page) restores
+    // the page mid-send, timer included; start it fresh instead.
+    window.addEventListener('pageshow', function(e){
+      if(!e.persisted) return;
+      reset();
+      status.hidden = true;
+    });
+  });
+})();
+
 // No widows: join the last two words of each text block with a no-break space,
 // so a block never ends with one word alone on its last line. A join is undone
 // where the pair is too wide for its column (big headlines in narrow cards), and

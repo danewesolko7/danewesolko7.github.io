@@ -2,7 +2,9 @@
   <div class="wrap">
     <div class="footer__row">
       <p class="footer__big">{{ page.footer_heading | default: "Let's talk." }}</p>
+      {%- unless page.url == '/contact/' %}
       <a class="btn btn--primary btn--arrow" href="{{ '/contact/' | relative_url }}">Get in touch</a>
+      {%- endunless %}
     </div>
     <div class="footer__legal">
       <p>© {{ site.time | date: '%Y' }} {{ site.person.name }}</p>

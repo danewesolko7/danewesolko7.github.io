@@ -536,6 +536,8 @@ main{counter-reset:section;}
 }
 .field__hint{font-weight:400;letter-spacing:0;text-transform:none;}
 .form__note{font-size:var(--fs-small);color:var(--soft);}
+.form__status{font-weight:700;}
+.form__status[hidden]{display:none;}
 .field input,
 .field textarea{
   min-height:var(--tap);

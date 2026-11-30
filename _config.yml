@@ -46,6 +46,10 @@ substack: "https://brains42069.substack.com/"
 medium: "https://danewesolko.medium.com/"
 cfi: "https://credentials.corporatefinanceinstitute.com/profile/danewesolko386666/wallet"
 
+# Contact form: the Web3Forms access key (from web3forms.com). It's public by
+# design — it only lets a form send to the inbox it was created for.
+web3forms_key: "d3abd77b-3ac0-44e0-946d-4c696882fde6"
+
 # Search engine verification — paste the content="" value from each tool.
 verification:
   google: ""   # Google Search Console → HTML tag method
