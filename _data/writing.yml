@@ -1,5 +1,10 @@
 # Writing page, newest first. The home page shows the first three.
 # date: YYYY-MM-DD   source: where it's published
+- title: "Building a Bloomberg-Style Terminal for Everyday NQ Traders"
+  date: 2026-12-07
+  source: LinkedIn
+  summary: "Could a regular trader get fund-style tools, in plain English, with guardrails?"
+  url: "https://www.linkedin.com/pulse/building-bloomberg-style-terminal-everyday-nq-traders-wesolko-uyrrc/"
 - title: "Tidewater: Designing and Building With AI"
   date: 2026-11-30
   source: LinkedIn

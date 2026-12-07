@@ -14,7 +14,7 @@ Contact: {{ site.person.email }}
 
 - [Home]({{ '/' | absolute_url }}): introduction, with previews of the work, AI experiments and writing.
 - [Work]({{ '/work/' | absolute_url }}): three featured projects told as curious / dug in / made it simpler, eight more projects and case study links.
-- [AI experiments]({{ '/ai-experiments/' | absolute_url }}): Tidewater, disruption alerts for a transit app designed and built with agents; NasDash, a trading desk for everyday traders; and the studio kit, an agent-run design studio.
+- [AI experiments]({{ '/ai-experiments/' | absolute_url }}): Nasdaq Terminal, a Bloomberg-style terminal for everyday NQ traders; Tidewater, disruption alerts for a transit app designed and built with agents; NasDash, a trading desk for everyday traders; and the studio kit, an agent-run design studio.
 - [Writing]({{ '/writing/' | absolute_url }}): recent articles, plus Substack, Medium and LinkedIn archives.
 - [About]({{ '/about/' | absolute_url }}): story, credentials, who he works best with, and a full CV.
 - [Contact]({{ '/contact/' | absolute_url }}): contact form, email, LinkedIn, Substack and Medium.

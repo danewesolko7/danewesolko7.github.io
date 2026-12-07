@@ -2,6 +2,16 @@
 # image: file in assets/img/work/ (4:3, 1440px wide, with a -720 version).
 #   Leave image out to show a placeholder.
 # status: optional tag, e.g. "Detailed design"
+- title: "Nasdaq Terminal"
+  tagline: "A Bloomberg-style terminal for everyday NQ traders"
+  status: "Prototype"
+  image: nasdaq-terminal.webp
+  image_alt: "Nasdaq Terminal Market workspace on a monitor. A ticker strip shows MNQZ6, NDX, ES, VXN and the gamma flip, with FOMC in 2 days and 3 hours to the close. Under Nasdaq-100 today, a Before you trade today checklist has five steps, two done: check today's events, mark your levels, set today's max loss of $500, cap your trades at 3, and write what proves you wrong. Below, Right now shows index vitals for NDX at 26,419.07, up 0.60%, the stocks moving the index led by NVDA, and an NQ gamma map of levels from the call wall at 26,750 to session VWAP at 26,431"
+  summary: "Fund-style research and risk tools in plain English, with guardrails built in."
+  curious: "Retail futures traders lose money mostly through oversized positions, no plan and chasing losses. Could fund-style tools help a regular trader?"
+  dug_in: "Designed five workspaces, from a pre-open checklist and supply-chain shock scenarios to trade-plan review, with AI doing the research, build and accessibility audits."
+  simpler: "Explained in plain English and backed by guardrails like a daily loss-limit lockout. On sample data, trades that followed the plan made $1,940 in a month; rule-breaking trades lost $1,120."
+  url: "https://www.linkedin.com/pulse/building-bloomberg-style-terminal-everyday-nq-traders-wesolko-uyrrc/"
 - title: "Tidewater"
   tagline: "Disruption alerts for a transit app"
   status: "Prototype"
