@@ -2,6 +2,26 @@
 # image: file in assets/img/work/ (4:3, 1440px wide, with a -720 version).
 #   Leave image out to show a placeholder.
 # status: optional tag, e.g. "Detailed design"
+- title: "Lens"
+  tagline: "Fieldmap's hands in the browser"
+  status: "Prototype"
+  image: lens.webp
+  image_alt: "Fieldmap Lens side panel open beside the Freightpilot website on a laptop. Freightpilot shows a thesis fit of 91. A Passed in February card says R. Iyer passed on 14 Feb with no paying customers yet, then lists what changed since, each with a source: first paying customer from a Northlane press release, team doubled from job boards, and a $4M round from an SEC Form D. Below are a warm intro path from You through Lena Park to Priya N., a Lens noticed card estimating a 71% chance of raising within 6 months, and an Ask Lens bar"
+  summary: "A side panel that reads pages, clips evidence and runs jobs, and asks before anything leaves the fund."
+  curious: "A VC's real work happens in browser tabs, and most of what they find never reaches the CRM. Could an agent carry it back?"
+  dug_in: "Walked through one VC's day in Lens, from overnight jobs and inbox triage to a founder call, and wrote four trust rules every feature had to follow."
+  simpler: "One ask bar, one card per view, a fixed credit price for each job, and a source for every claim. On sample data it caught a 70% versus 52% gross margin conflict in a founder's own numbers."
+  url: "https://www.linkedin.com/pulse/lens-fieldmaps-hands-browser-dane-michael-wesolko-eofvc/"
+- title: "Fieldmap"
+  tagline: "A research map for early-stage VCs"
+  status: "Prototype"
+  image: fieldmap.webp
+  image_alt: "Fieldmap on a desktop monitor, showing the canvas for a case called Freight brokerage AI. The company Haulwise, a $3.2M seed from June 2026, sits at the center, linked to its CEO Mara Okafor by founded, to the investors Fernbank Ventures and Kestrel Seed by invested in, and to the market AI for freight brokerage by in thesis. On the right, a review tray lists four team results, each with a role, confidence score and source, and Accept and Dismiss buttons. The sidebar shows Today, Signals with 5 new, Cases, Memos and Fund, with 2,412 credits left"
+  summary: "Founders, companies, investors and markets on one canvas, with agents that ask before they act."
+  curious: "Seed investors chase one clue across fifteen tabs, and facts lose their sources along the way. What would an investigator's tool look like for deal sourcing?"
+  dug_in: "Took the one-credit expand loop from OSINT tools and added founder signals, warm-intro paths, deck checks and cited memos on top."
+  simpler: "Each deal is a case on one map, every result waits in a review tray with its source, and nothing changes the CRM without approval."
+  url: "https://www.linkedin.com/pulse/meet-fieldmap-research-map-early-stage-vcs-dane-michael-wesolko-vsufc/"
 - title: "Nasdaq Terminal"
   tagline: "A Bloomberg-style terminal for everyday NQ traders"
   status: "Prototype"

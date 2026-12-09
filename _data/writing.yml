@@ -1,5 +1,15 @@
 # Writing page, newest first. The home page shows the first three.
 # date: YYYY-MM-DD   source: where it's published
+- title: "Lens: Fieldmap's Hands in the Browser"
+  date: 2026-12-09
+  source: LinkedIn
+  summary: "Your work happens in tabs, not in your CRM. What if an agent carried it back, with a source?"
+  url: "https://www.linkedin.com/pulse/lens-fieldmaps-hands-browser-dane-michael-wesolko-eofvc/"
+- title: "Meet Fieldmap: A Research Map for Early-Stage VCs"
+  date: 2026-12-08
+  source: LinkedIn
+  summary: "One map instead of fifteen tabs, for following one clue to the next."
+  url: "https://www.linkedin.com/pulse/meet-fieldmap-research-map-early-stage-vcs-dane-michael-wesolko-vsufc/"
 - title: "Building a Bloomberg-Style Terminal for Everyday NQ Traders"
   date: 2026-12-07
   source: LinkedIn
