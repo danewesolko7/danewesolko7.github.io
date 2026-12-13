@@ -68,6 +68,16 @@ robots.txt, llms.txt, site.webmanifest, favicon.ico   root files for crawlers an
 4. Build the content from the components below. If a page needs something unique, add `assets/css/pages/<name>.css` and list it under `styles:`.
 5. Add a line for it under **Pages** in `llms.txt`.
 
+## Treatments
+
+Film treatments live at `/treatments/` (`treatments.html`) and `/treatments/<slug>/`. On purpose, the section isn't in the header nav or `llms.txt`: it's reached by direct link, but it is in the sitemap and open to search engines.
+
+- Each treatment is one file in `_treatments/`, a Jekyll collection set up in `_config.yml`. The layout (`_layouts/treatment.html`), "DW / Treatments" crumb, share image, footer note ("Treatments are unpublished original works. Not for distribution.") and the Home › Treatments › title breadcrumb come from `defaults:`.
+- Every treatment has the same six sections: Logline, Overview, Characters, Story (acts), Themes, Visual and sound design. All of it is front matter. `_templates/treatment.md` shows the full shape. Every section is filled from the source document; an Overview row left empty is omitted. An optional `world:` list adds a "The world" section before Story (used by Crosstalk).
+- `order` sets the position on the index and the "Next treatment" chain, which wraps from the last treatment to the first.
+- To add one, copy `_templates/treatment.md` to `_treatments/<slug>.md` and fill it in.
+- Styles: `assets/css/pages/treatments.css`.
+
 ## Adding an image
 
 1. Drop the JPG into `assets/img/covers/`, `graphic/` or `work/`.

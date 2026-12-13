@@ -56,3 +56,19 @@ hero:
   {% include posts.html items=site.data.writing limit=3 %}
   <a class="more" href="{{ '/writing/' | relative_url }}">All writing</a>
 </section>
+
+{%- assign treatments = site.treatments | sort: "order" %}
+<section class="section wrap" id="treatments" aria-labelledby="treatments-h">
+  {% include section-head.html label="Film treatments" title="Feature films in outline, each one ready to read." intro="Eleven feature film treatments across crime, espionage, finance and the mind. Each one is a logline, a cast and three acts." id="treatments-h" %}
+  <ul class="section__body section__body--full experiments">
+    {%- for t in treatments limit:3 %}
+    <li class="experiment experiment--yellow">
+      <p class="label experiment__kicker">{{ t.genre }}</p>
+      <h3 class="experiment__title">{{ t.heading }}</h3>
+      <p class="experiment__text">{{ t.description }}</p>
+      <a class="link experiment__link" href="{{ t.url | relative_url }}">Read the treatment<span class="visually-hidden">: {{ t.heading }}</span></a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <a class="more" href="{{ '/treatments/' | relative_url }}">All treatments</a>
+</section>

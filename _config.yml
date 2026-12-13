@@ -67,6 +67,28 @@ permalink: pretty
 # No GitHub Pages theme — the site supplies its own layouts and CSS.
 theme: null
 
+# Film treatments: one file per treatment in _treatments/, published at
+# /treatments/<file name>/ with the treatment layout. Listed on /treatments/
+# (treatments.html). Not in the header nav: the section is reached by direct link.
+collections:
+  treatments:
+    output: true
+    permalink: /treatments/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: treatments
+    values:
+      layout: treatment
+      crumb: Treatments
+      ground: paper
+      styles: [treatments]
+      image: /assets/img/og/treatments.png
+      image_alt: "Film treatments by Dane-Michael Wesolko — stories in development, told as treatments"
+      footer_note: "Treatments are unpublished original works. Not for distribution."
+      breadcrumb_parent: { name: "Treatments", url: "/treatments/" }
+
 plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
