@@ -1,0 +1,37 @@
+---
+layout: default
+title: Treatments — Dane-Michael Wesolko
+description: "Feature film treatments across drama, thriller and mystery by Dane-Michael Wesolko. Each one is a story in outline: logline, characters, three acts."
+image: /assets/img/og/treatments.png
+image_alt: "Film treatments by Dane-Michael Wesolko — stories in development, told as treatments"
+schema_type: CollectionPage
+crumb: Treatments
+ground: paper
+styles: [treatments]
+footer_note: "Treatments are unpublished original works. Not for distribution."
+# Not in _data/nav.yml on purpose: this section is reached by direct link.
+hero:
+  kicker: "Dane-Michael Wesolko"
+  title: "Stories in development. <em>Told as treatments.</em>"
+  lead: "Feature film treatments across drama, thriller and mystery. Each one is a story in outline: logline, characters, three acts."
+---
+{%- assign all = site.treatments | sort: "order" %}
+
+<section class="section wrap" aria-labelledby="treatments-h">
+  <h2 class="visually-hidden" id="treatments-h">All treatments</h2>
+  <ol class="section__body section__body--full treatments">
+    {%- for t in all %}
+    <li class="treatments__item">
+      <a class="treatments__link" href="{{ t.url | relative_url }}">
+        <span class="label treatments__num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+        <span class="label treatments__genre">{{ t.genre }}</span>
+        <div class="treatments__text">
+          <h3 class="treatments__title">{{ t.heading }}</h3>
+          <p class="treatments__summary">{{ t.description }}</p>
+        </div>
+        <span class="treatments__arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>

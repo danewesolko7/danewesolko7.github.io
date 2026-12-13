@@ -13,6 +13,8 @@
   background:var(--c-blue);
   color:var(--c-white);
 }
+/* Film treatments preview: same panels in yellow with ink text (AAA), as .field-yellow */
+.experiment--yellow{--focus:var(--c-ink);background:var(--c-yellow);color:var(--c-ink);}
 .experiment__title{
   font-size:var(--fs-h2);
   line-height:var(--lh-h2);

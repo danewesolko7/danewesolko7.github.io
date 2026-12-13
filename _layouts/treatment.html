@@ -1,0 +1,139 @@
+---
+layout: default
+---
+{%- comment -%}
+  One film treatment, from a file in _treatments/. Everything comes from front
+  matter (see _templates/treatment.md for the full shape); the body is unused.
+  Six fixed sections, auto-numbered: Logline, Overview, Characters, Story,
+  Themes, Visual and sound design, plus an optional "The world" section
+  (before Story) when the treatment has `world:`. Every section is filled from
+  the source document; an Overview row with no value is left out rather than
+  shown empty.
+  The "Next treatment" link follows `order` and wraps from the last to the first.
+{%- endcomment -%}
+{%- assign o = page.overview -%}
+
+<article class="treatment" aria-labelledby="treatment-title">
+  <header class="treatment__head wrap">
+    <a class="more more--back treatment__back" href="{{ '/treatments/' | relative_url }}">All treatments</a>
+    <p class="label treatment__kicker">A film treatment</p>
+    <h1 class="treatment__title" id="treatment-title">{{ page.heading }}</h1>
+    <p class="treatment__byline">
+      <span class="label treatment__byline-label">Written by</span>
+      <span class="treatment__author">{{ page.author | default: site.person.name }}</span>
+    </p>
+  </header>
+
+  <section class="section section--aside wrap" aria-labelledby="logline-h">
+    {% include section-head.html label="Logline" id="logline-h" %}
+    <div class="section__body">
+      <p class="pull treatment__logline">{{ page.logline }}</p>
+    </div>
+  </section>
+
+  <section class="section section--aside wrap" aria-labelledby="overview-h">
+    {% include section-head.html label="Overview" id="overview-h" %}
+    <dl class="section__body facts">
+      {%- assign rows = "format:Format|genre:Genre|tone:Tone|spirit:In the spirit of" | split: "|" -%}
+      {%- for row in rows %}
+      {%- assign key = row | split: ":" | first -%}
+      {%- assign name = row | split: ":" | last -%}
+      {%- assign value = o[key] %}
+      {%- if value and value != "" %}
+      <div class="facts__row">
+        <dt class="label facts__term">{{ name }}</dt>
+        <dd class="facts__value">{{ value | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd>
+      </div>
+      {%- endif %}
+      {%- endfor %}
+    </dl>
+  </section>
+
+  <section class="section section--aside wrap" aria-labelledby="characters-h">
+    {% include section-head.html label="Characters" id="characters-h" %}
+    <div class="section__body">
+      {%- if page.characters_note %}
+      <p class="treatment__note">{{ page.characters_note | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      {%- endif %}
+      <ul class="cast">
+        {%- for c in page.characters %}
+        <li class="cast__item">
+          <div class="cast__who">
+            <h3 class="cast__name">{{ c.name }}</h3>
+            {%- if c.note %}
+            <p class="cast__note">{{ c.note }}</p>
+            {%- endif %}
+          </div>
+          <div class="cast__text">{{ c.text | markdownify }}</div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  {%- if page.world %}
+  <section class="section section--aside wrap" aria-labelledby="world-h">
+    {% include section-head.html label="The world" id="world-h" %}
+    <div class="section__body">
+      <div class="acts">
+        {%- for part in page.world %}
+        <div class="act">
+          <h3 class="act__title">{{ part.title }}</h3>
+          <div class="treatment__prose">{{ part.text | markdownify }}</div>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="section section--aside wrap" aria-labelledby="story-h">
+    {% include section-head.html label="Story" id="story-h" %}
+    <div class="section__body">
+      <div class="acts">
+        {%- for act in page.acts %}
+        <div class="act">
+          <h3 class="act__title">{{ act.title }}</h3>
+          <div class="treatment__prose">{{ act.text | markdownify }}</div>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--aside wrap" aria-labelledby="themes-h">
+    {% include section-head.html label="Themes" id="themes-h" %}
+    <div class="section__body">
+      <ul class="themes">
+        {%- for th in page.themes %}
+        <li class="themes__item">
+          <h3 class="themes__title">{{ th.title }}</h3>
+          <div class="themes__text">{{ th.text | markdownify }}</div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--aside wrap" aria-labelledby="visual-h">
+    {% include section-head.html label="Visual and sound design" id="visual-h" %}
+    <div class="section__body">
+      <div class="treatment__prose">{{ page.visual | markdownify }}</div>
+    </div>
+  </section>
+
+  {%- assign all = site.treatments | sort: "order" -%}
+  {%- assign here = 0 -%}
+  {%- for doc in all -%}{%- if doc.url == page.url -%}{%- assign here = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+  {%- assign there = here | plus: 1 | modulo: all.size -%}
+  {%- assign next = all[there] %}
+  {%- if all.size > 1 %}
+  <nav class="treatment-next wrap" aria-label="Next treatment">
+    <a class="treatment-next__link" href="{{ next.url | relative_url }}">
+      <span class="label treatment-next__label">Next treatment</span>
+      <span class="treatment-next__title">{{ next.heading }}</span>
+      <span class="treatment-next__arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+  {%- endif %}
+</article>

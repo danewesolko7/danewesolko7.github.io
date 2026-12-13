@@ -22,7 +22,7 @@
         <li><button type="button" class="footer__button" data-consent-settings>Cookie settings</button></li>
         {%- endif %}
       </ul>
-      <p class="footer__note">Trading content is for information only and is not investment advice.</p>
+      <p class="footer__note">{{ page.footer_note | default: "Trading content is for information only and is not investment advice." }}</p>
     </div>
   </div>
 </footer>
