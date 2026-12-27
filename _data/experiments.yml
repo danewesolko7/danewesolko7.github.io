@@ -1,7 +1,36 @@
-# AI experiments page, in display order. Also feeds the home page preview.
+# AI experiments page, in display order. The home page shows the first three.
 # image: file in assets/img/work/ (4:3, 1440px wide, with a -720 version).
 #   Leave image out to show a placeholder.
 # status: optional tag, e.g. "Detailed design"
+- title: "The never-ending design kit"
+  tagline: "Accessible civic websites, faster"
+  status: "Open source"
+  image: civic-kit.webp
+  image_alt: "The never-ending design kit explorer in a browser on a laptop. The side menu shows Controls, Components with 406, and Compliance. Controls is set to the US local government civic preset at accessibility level AAA. Four colours each pass AAA contrast: navy on white and white on navy at 12.6 to 1, gold on navy at 7.3 to 1, and red on white at 8.1 to 1. The United States market, ADA Title II and WCAG 2.1 AA, is checked. A preview shows a City of Harbor Falls homepage with a How can we help? search and tiles for Pay a bill, Report an issue, Permits and Council meetings. The status bar reads Contrast 24 of 24 pass, Markets 1 of 1 pass, beside an Export project button"
+  summary: "406 components, civic presets and contrast gates that keep export locked until a site passes."
+  curious: "Cities and counties have to meet WCAG 2.1 AA, and most have no design system team. Could a kit carry the accessibility work?"
+  dug_in: "Built a catalog of 406 components, four civic presets and 34 jurisdiction profiles, with automated checks for contrast, keyboard use, focus, target size and reduced motion."
+  simpler: "Export stays locked until contrast and market checks pass. It's open source and runs on your own machine, and legal text still goes to a lawyer."
+  url: "https://www.linkedin.com/pulse/faster-path-accessible-civic-websites-dane-michael-wesolko-bqygc/"
+- title: "Story pipeline"
+  tagline: "From raw idea to screenplay"
+  image: story-pipeline.webp
+  image_alt: "Story pipeline running the forty-cards skill on a laptop. On the left, the assistant asks: Act two needs its midpoint. Which turn fits Spectres of the Mind? It offers three options, A: the ally is the source, B: the memory is planted, and C: the cure is the weapon, and adds: You choose. I never pick for you. On the right, a 40-card board for Spectres of the Mind, with the theme Is blood destiny? and 31 of 40 cards done, is laid out in three acts of 10, 20 and 10 cards. Card 20, the midpoint, is still empty and highlighted, and cards 33 to 40 in act three are blank. Tabs above the board read Cards, Characters, Series bible, Continuity and Screenplay"
+  summary: "Ten AI skills take a story from one sentence to a screenplay, with the writer making every call."
+  curious: "Good story ideas are common. Finished stories are rare. Could AI carry the structure without taking over the story?"
+  dug_in: "Wrote ten skills, from theme and a 40-card structure to a series bible, continuity and screenplay export. Each one asks questions and offers two to four options."
+  simpler: "The AI never makes a defining story choice. On a four-film saga it produced 160 story cards, a series bible and a 14-slide pitch deck, and caught a continuity error."
+  url: "https://www.linkedin.com/pulse/case-study-ai-story-pipeline-from-raw-idea-screenplay-wesolko-9vkuc/"
+- title: "Fieldmap Portfolio"
+  tagline: "The back office for a seed fund"
+  status: "Prototype"
+  image: fieldmap-portfolio.webp
+  image_alt: "Fieldmap Portfolio overview for Halyard Ventures I on a desktop monitor, headed What needs you today. Four stat cards show NAV of $26.4M, TVPI of 1.21x, 64% of capital called and 1 company at risk. A Reefer Ops card warns of 5 months of cash, with a $500K bridge ask against $400K reserved and Review and Draft reply buttons. A Spurline Series A card, $14M at $70M post with a $1.57M pro-rata, tracks six syndicate steps from memo to capital call and is on step 3, co-investors. An Approvals panel lists three agent drafts, each with Approve and Edit: a Q4 LP letter from the Letter writer, a 30% write-down from the Mark proposer, and a $250K wire needing 2 approvers from Close"
+  summary: "Portfolio tracking, syndicates, an LP portal and fund ops, with agents that draft and a GP who approves."
+  curious: "Picking a deal takes weeks, but owning it takes years, and most of that work runs on email and spreadsheets. Could agents carry the back office?"
+  dug_in: "Mapped four jobs (portfolio, syndicates, LP portal and fund ops) and walked a sample $22M seed fund through one week with eleven agents that read, draft and check."
+  simpler: "Every email, filing and wire waits for the GP's approval, and moving more than $250K takes two approvers. In the sample quarter it saved the GP 41 hours."
+  url: "https://www.linkedin.com/pulse/fieldmap-portfolio-run-fund-back-office-dane-michael-wesolko-0ugzc/"
 - title: "Lens"
   tagline: "Fieldmap's hands in the browser"
   status: "Prototype"

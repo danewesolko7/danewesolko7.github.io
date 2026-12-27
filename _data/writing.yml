@@ -1,5 +1,20 @@
 # Writing page, newest first. The home page shows the first three.
 # date: YYYY-MM-DD   source: where it's published
+- title: "A faster path to accessible civic websites"
+  date: 2026-12-19
+  source: LinkedIn
+  summary: "An open-source kit that checks contrast and accessibility before a public site goes live."
+  url: "https://www.linkedin.com/pulse/faster-path-accessible-civic-websites-dane-michael-wesolko-bqygc/"
+- title: "Case study: an AI story pipeline from raw idea to screenplay"
+  date: 2026-12-14
+  source: LinkedIn
+  summary: "Ten AI skills take a story from one sentence to a screenplay, with the writer making every call."
+  url: "https://www.linkedin.com/pulse/case-study-ai-story-pipeline-from-raw-idea-screenplay-wesolko-9vkuc/"
+- title: "Fieldmap Portfolio: run the fund, not the back office"
+  date: 2026-12-10
+  source: LinkedIn
+  summary: "What happens after the wire goes out, with agents that draft and a GP who approves."
+  url: "https://www.linkedin.com/pulse/fieldmap-portfolio-run-fund-back-office-dane-michael-wesolko-0ugzc/"
 - title: "Lens: Fieldmap's Hands in the Browser"
   date: 2026-12-09
   source: LinkedIn
